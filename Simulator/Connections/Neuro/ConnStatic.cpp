@@ -112,7 +112,7 @@ bool ConnStatic::updateConnections()
    const vector<int> &destVertices = edges.getDestVertexIndices();
 
    // Copy one value per active edge into parallel recorder vectors.
-   // Entries at the same index describe the same edge.
+   // Weight, source, and destination entries at the same index describe the same active edge.
    for (BGSIZE iEdg = 0; iEdg < inUse.size(); iEdg++) {
       if (inUse[iEdg]) {
          WCurrentEpoch_.push_back(weights[iEdg]);
