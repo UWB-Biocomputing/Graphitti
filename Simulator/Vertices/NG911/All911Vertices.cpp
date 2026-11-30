@@ -62,6 +62,22 @@ void All911Vertices::createAllVertices(Layout &layout)
                    "Total number of events: " << inputManager_.getTotalNumberOfEvents());
 
    Simulator &simulator = Simulator::getInstance();
+
+   // Input times are used as simulation steps without conversion, so the input
+   // file's clock tick must equal deltaT (see issue #974).
+   std::optional<double> clockTickSeconds
+      = clockTickToSeconds(inputManager_.getClockTickSize(), inputManager_.getClockTickUnit());
+   if (!clockTickSeconds || !clockTickMatchesDeltaT(*clockTickSeconds, simulator.getDeltaT())) {
+      log4cplus::Logger consoleLogger = log4cplus::Logger::getInstance(LOG4CPLUS_TEXT("console"));
+      LOG4CPLUS_FATAL(
+         consoleLogger,
+         "ERROR: NG911 input file clock tick ("
+            << inputManager_.getClockTickSize() << " " << inputManager_.getClockTickUnit()
+            << ") must equal the simulation step duration deltaT (" << simulator.getDeltaT()
+            << " s). Input times are not converted to steps (see issue #974).");
+      exit(EXIT_FAILURE);
+   }
+
    // For metrics whose entries are recorded for each time step such as queue length history
    uint64_t stepsPerEpoch = simulator.getEpochDuration() / simulator.getDeltaT();
    // For metrics whose entries are recorded for each call such as begin time history
@@ -295,7 +311,7 @@ void All911Vertices::integrateVertexInputs(AllEdges &edges, EdgeIndexMap &edgeIn
             }
          } else {
             // Transfer call to destination
-            assert(((queueFrontIndex + 1) % numTrunks_[dst] + 1) != queueEndIndex);
+            assert((queueFrontIndex + 1) % (numTrunks_[dst] + 1) != queueEndIndex);
             dstQueue.vertexId()[queueFrontIndex] = all911Edges.callVertexId_[edgeIdx];
             dstQueue.time()[queueFrontIndex] = all911Edges.callTime_[edgeIdx];
             dstQueue.duration()[queueFrontIndex] = all911Edges.callDuration_[edgeIdx];
@@ -345,6 +361,9 @@ void All911Vertices::advanceCALR(BGSIZE vertexIdx, All911Edges &edges911,
    // // There is only one outgoing edge from CALR to a PSAP
    BGSIZE edgeIdx = edgeIndexMap.outgoingEdgeIndexMap_[edgeIndexMap.outgoingEdgeBegin_[vertexIdx]];
 
+   // Redial decision. The CPU draws from initRNG every step; the GPU uses its noise
+   // buffer (advanceCALRVerticesDevice). The two random streams differ, so CPU and
+   // GPU results diverge whenever calls are dropped. This is expected.
    unsigned char makeAvailable = (1 - edges911.isAvailable_[edgeIdx])
                                  * (1 - edges911.isRedial_[edgeIdx])
                                  * (unsigned char)(initRNG.randDblExc() >= redialP_);
@@ -584,15 +603,22 @@ void All911Vertices::advanceRESP(BGSIZE vertexIdx, All911Edges &edges911,
       // to zero at the poles.
       // One degree of longitude can be converted to miles using the following formula:
       //    1 degree of longitude = cos(latitude) * 69.172
+      // Degree lengths are in miles per degree.
       double lngDegreeLength = cos(layout911.yloc_[vertexIdx] * (pi / 180)) * 69.172;
       double latDegreeLength = 69.0;
       double deltaLng = vertexQueue.x()[queueEnd] - layout911.xloc_[vertexIdx];
       double deltaLat = vertexQueue.y()[queueEnd] - layout911.yloc_[vertexIdx];
+      // Distance to the incident, in miles
       double dist2incident
          = sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
 
-      // Calculate the driving time to the incident in seconds
+      // Calculate the driving time to the incident in seconds (miles / mph * 3600)
       double driveTime = (dist2incident / avgDrivingSpeed_) * 3600;
+      // The countdown is in simulation steps, and onSiteTime is in steps (input
+      // clock ticks). driveTime is in seconds and is added without conversion,
+      // so this is only correct when a step is 1 s (see issue #974). The GPU
+      // computes driveTime in BGFLOAT, so its truncated value can differ by 1
+      // (see issue #982).
       serverCountdown_[vertexIdx][availUnit]
          = static_cast<int>(driveTime) + vertexQueue.onSiteTime()[queueEnd];
       LOG4CPLUS_DEBUG(vertexLogger_,

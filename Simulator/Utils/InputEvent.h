@@ -23,20 +23,25 @@
 struct InputEvent {
    // The vertexId where the input event happen
    int vertexId;
-   // The start of the event since the beggining of
-   // the simulation in timesteps matches g_simulationStep type
+   // The start of the event since the beggining of the simulation, in
+   // simulation steps (matches the g_simulationStep type). Input files give
+   // this in clock ticks (clock_tick_size, clock_tick_unit), which are used as
+   // steps without conversion. NG911 requires the clock tick to equal deltaT
+   // (see issue #974).
    uint64_t time;
 };
 
 struct Call : public InputEvent {
-   // The duration of the event in timesteps
+   // The duration of the event, in simulation steps (input clock ticks)
    int duration;
-   // Event location
+   // Event location: x is longitude and y is latitude, both in degrees
    BGFLOAT x;
    BGFLOAT y;
-   // Patience time: How long a customer is willing to wait in the queue
+   // Patience time: How long a customer is willing to wait in the queue, in
+   // simulation steps (input clock ticks)
    int patience;
-   // On Site Time: Time spent by a responder at the site of the incident
+   // On Site Time: Time spent by a responder at the site of the incident, in
+   // simulation steps (input clock ticks)
    int onSiteTime;
    std::string type;
 };

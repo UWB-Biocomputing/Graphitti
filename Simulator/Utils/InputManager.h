@@ -195,7 +195,10 @@ public:
       return buffer;
    }
 
-   /// @brief Retrieves the clock tick size as defined in the input file
+   /// @brief Retrieves the clock tick size as defined in the input file.
+   /// Input event times are in clock ticks and are used as simulation steps without
+   /// conversion. Currently NG911 only uses this to check that the clock tick equals
+   /// deltaT (see issue #974).
    /// @return The user defined clock tick size
    int getClockTickSize()
    {
@@ -203,6 +206,7 @@ public:
    }
 
    /// @brief Retrieve the clock tick unit as defined in the input file
+   /// (see getClockTickSize()).
    /// @return The user defined clock tick unit
    string getClockTickUnit()
    {

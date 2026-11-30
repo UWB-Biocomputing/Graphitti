@@ -2012,6 +2012,9 @@ __device__ void advanceCALRVerticesDevice(int vertexId, uint64_t stepsPerEpoch,
    BGSIZE edgeIdx
       = edgeIndexMapDevice->outgoingEdgeIndexMap_[edgeIndexMapDevice->outgoingEdgeBegin_[vertexId]];
 
+   // Redial decision. The GPU uses its noise buffer; the CPU draws from initRNG
+   // (All911Vertices::advanceCALR). The two random streams differ, so CPU and GPU
+   // results diverge whenever calls are dropped. This is expected.
    unsigned char makeAvailable = (1 - allEdgesDevice->isAvailable_[edgeIdx])
                                  * (1 - allEdgesDevice->isRedial_[edgeIdx])
                                  * (unsigned char)(redialValue >= redialProbability);
@@ -2539,6 +2542,7 @@ __device__ void advanceRESPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
       // equator and gradually shrinking to zero at the poles. One degree of
       // longitude can be converted to miles using the following formula:
       //    1 degree of longitude = cos(latitude) * 69.172
+      // Degree lengths are in miles per degree.
       BGFLOAT lngDegreeLength = cos(yLocation[vertexIdx] * (pi / 180)) * 69.172f;
       BGFLOAT latDegreeLength = 69.0;
       BGFLOAT deltaLng = incidentX - xLocation[vertexIdx];
@@ -2548,13 +2552,20 @@ __device__ void advanceRESPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
       // integer. When a drive time lands close to a whole second, the float and
       // double results can round to different integers, so the countdowns
       // differ by one step. That would show up as small CPU/GPU differences in
-      // completion times. To match exactly, compute in double on the device.
-      // The cost is small for one calculation per dispatch.
+      // completion times. Computing in double on the device would remove most of
+      // the difference, but needs GPU performance testing and new GPU reference
+      // outputs (see issue #982). Even in double, the device's cos, sqrt and pow
+      // can differ from the host's in the last bit, so a drive time almost
+      // exactly on a whole number could still truncate differently.
+      // Distance to the incident, in miles
       BGFLOAT dist2incident
          = sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
 
       // Calculate the driving time to the incident in seconds
       BGFLOAT driveTime = (dist2incident / drivingSpeed) * 3600;
+      // The countdown is in simulation steps; driveTime is in seconds and is
+      // added without conversion, so this is only correct when a step is 1 s
+      // (see issue #974).
       allVerticesDevice->serverCountdown_[vertexIdx][availUnit]
          = static_cast<int>(driveTime) + incidentOnSiteTime;
    }
