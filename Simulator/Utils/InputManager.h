@@ -130,8 +130,8 @@ public:
                if (evnt.first == "event") {
                   try {
                      const ptree &attributes = evnt.second.get_child("<xmlattr>");
-                     // Value-initialize so properties missing from the input file are
-                     // zero (or empty) rather than indeterminate.
+                     // Value-initialize so unregistered fields are zero (or empty)
+                     // rather than indeterminate; registered attributes remain required.
                      T event{};
                      // Loop over the set of attributes and add them to the event object.
                      // We only read registered properties, all others are ignored.
