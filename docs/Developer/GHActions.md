@@ -13,6 +13,12 @@ Since mermaid is set to `true` in `_config.yml`, anytime GitHub Pages action is 
 
 This action is triggered on pushes and pull requests that modify C++ source or header files (`.cpp`, `.h`). It executes `clang-format` to verify compliance with the repository style guidelines.
 
+## When the test workflows run
+
+The three test workflows (code style, unit tests and regression tests) run on pushes to `master`, `SharedDevelopment`, development branches (`*Dev`, `*Development`), `release-*` and `hotfix-*` branches, and on pull requests. To avoid running every test twice, a pull request whose source branch is one of those (in this repository) skips its own run. The push run's results appear on the pull request instead, because they are for the same commit. Pull requests from feature branches (`issue-*`) and from forks run normally.
+
+One consequence: closing and reopening such a pull request does not re-run its tests. Push a commit instead.
+
 ## Unit Tests unit-tests.yml
 
 This action runs on pushes and pull requests (excluding documentation-only changes). It compiles the unit test binary (`make tests`) with CMake and executes `./tests` for rapid feedback on test status.
