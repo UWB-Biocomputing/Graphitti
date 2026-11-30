@@ -2,11 +2,16 @@
 <BGSimParams>
   <SimInfoParams name="SimInfoParams">
     <SimParams name="SimParams">
-      <epochDuration name="epochDuration">100.0</epochDuration>
-      <numEpochs name="numEpochs">2</numEpochs>
+      <!-- SPD_calls.xml covers about 30 days (last call at 2,591,877 s). 1-hour
+           epochs x 744 = 31 days, leaving about a day for the last calls to finish.
+           Short epochs keep the per-call history buffers (epochDuration *
+           maxFiringRate entries per vertex) small. -->
+      <epochDuration name="epochDuration">3600</epochDuration>
+      <numEpochs name="numEpochs">744</numEpochs>
+      <deltaT name="Simulation Step Duration">1</deltaT>
     </SimParams>
     <SimConfig name="SimConfig">
-      <maxFiringRate name="maxFiringRate">100</maxFiringRate>
+      <maxFiringRate name="maxFiringRate">1</maxFiringRate>
       <!-- NOTE: The King County Sherrif office PSAP node has 1382 edges. I need to verify
            if this value is correct because it seems unusually large for the number of total responders. -->
       <maxEdgesPerVertex name="maxEdgesPerVertex">1383</maxEdgesPerVertex>

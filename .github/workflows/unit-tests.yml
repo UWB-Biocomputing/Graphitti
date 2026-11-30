@@ -46,6 +46,18 @@ defaults:
 
 jobs:
   unit-tests:
+    # Skip the pull_request run when the PR's head branch is in this repository and
+    # already gets push runs (see the push branches above). GitHub shows the push
+    # run's checks on the PR, since they are for the same head commit. PRs from
+    # feature branches and forks still run here.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !(github.head_ref == 'master' ||
+        endsWith(github.head_ref, 'Dev') ||
+        endsWith(github.head_ref, 'Development') ||
+        startsWith(github.head_ref, 'release-') ||
+        startsWith(github.head_ref, 'hotfix-'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
