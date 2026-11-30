@@ -1,0 +1,74 @@
+name: Unit Tests
+# Any changes made to documentation won't trigger tests.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - SharedDevelopment
+      - '*Dev'
+      - '*Development'
+      - 'release-*'
+      - 'hotfix-*'
+    paths:
+      - 'Simulator/**'
+      - 'Testing/**'
+      - 'ThirdParty/**'
+      - 'Tools/**'
+      - 'configfiles/**'
+      - 'CMakeLists.txt'
+      - 'config.h.in'
+      - '**.cpp'
+      - '**.h'
+      - '**.cu'
+      - '**.c'
+      - '**.hpp'
+      - '.github/workflows/unit-tests.yml'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'Simulator/**'
+      - 'Testing/**'
+      - 'ThirdParty/**'
+      - 'Tools/**'
+      - 'configfiles/**'
+      - 'CMakeLists.txt'
+      - 'config.h.in'
+      - '**.cpp'
+      - '**.h'
+      - '**.cu'
+      - '**.c'
+      - '**.hpp'
+      - '.github/workflows/unit-tests.yml'
+defaults:
+  run:
+    working-directory: build
+
+jobs:
+  unit-tests:
+    # Skip the pull_request run when the PR's head branch is in this repository and
+    # already gets push runs (see the push branches above). GitHub shows the push
+    # run's checks on the PR, since they are for the same head commit. PRs from
+    # feature branches and forks still run here.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !(github.head_ref == 'master' ||
+        endsWith(github.head_ref, 'Dev') ||
+        endsWith(github.head_ref, 'Development') ||
+        startsWith(github.head_ref, 'release-') ||
+        startsWith(github.head_ref, 'hotfix-'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # install Boost Graph Library
+      - name: bgl
+        run: sudo apt-get update && sudo apt-get install -yq libboost-graph-dev
+      # configure and build unit tests
+      - name: configure
+        run: cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - id: build-tests
+        name: build tests
+        run: make tests -j
+      - name: run unit tests
+        run: ./tests

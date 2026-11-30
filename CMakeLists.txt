@@ -488,8 +488,9 @@ add_executable(tests
         Testing/UnitTesting/LayoutFactoryTests.cpp
         Testing/UnitTesting/RecorderFactoryTests.cpp
         Testing/UnitTesting/InputManagerTests.cpp
+        Testing/UnitTesting/CallUtilsTests.cpp
         Testing/UnitTesting/RNGFactoryTests.cpp
-	Testing/UnitTesting/GraphManagerTests.cpp
+        Testing/UnitTesting/GraphManagerTests.cpp
         Testing/Utils/ParameterManagerTests.cpp
         Testing/Utils/CircularBufferTests.cpp
         Testing/UnitTesting/EventBufferTests.cpp

@@ -66,7 +66,8 @@
 #pragma once
 
 #include "AllVertices.h"
-#include "CircularBuffer.h"
+#include "CallCircularBuffer.h"
+#include "CallSlotArrays.h"
 #include "EventBuffer.h"
 #include "Global.h"
 #include "InputEvent.h"
@@ -130,7 +131,7 @@ public:
    ///
    /// @param vIdx   The index of the vertex
    /// @return    The waiting queue for the given vertex
-   CircularBuffer<Call> &getQueue(int vIdx);
+   CallCircularBuffer &getQueue(int vIdx);
 
    /// Accessor for the droppedCalls counter of a vertex
    ///
@@ -152,21 +153,21 @@ public:
 
    /// Index each vertex and record it's type
    vector<int> vertexType_;
-   /// The starting time for every call
+   /// The starting time for every call (simulation step number)
    vector<EventBuffer<uint64_t>> beginTimeHistory_;
-   /// The answer time for every call
+   /// The answer time for every call (simulation step number)
    vector<EventBuffer<uint64_t>> answerTimeHistory_;
-   /// The end time for every call
+   /// The end time for every call (simulation step number)
    vector<EventBuffer<uint64_t>> endTimeHistory_;
    /// True if the call was abandoned
    vector<EventBuffer<uint64_t>> wasAbandonedHistory_;   // changed to bool from unsigned char
-   /// The length of the waiting queue at every time-step
+   /// The length of the waiting queue at every time-step (number of calls)
    vector<EventBuffer<uint64_t>> queueLengthHistory_;
-   /// The portion of servers that are busy at every time-step
+   /// The fraction of servers that are busy at every time-step (0 to 1)
    vector<EventBuffer<float>> utilizationHistory_;
 
    /// These are the queues where calls will wait to be served
-   vector<CircularBuffer<Call>> vertexQueues_;
+   vector<CallCircularBuffer> vertexQueues_;
 
    /// The number of calls that have been dropped (got a busy signal)
    RecordableVector<int> droppedCalls_;
@@ -193,12 +194,16 @@ public:
    BGFLOAT avgDrivingSpeed_;
 
    /// Holds the calls being served by each server
-   vector<vector<Call>> servingCall_;
+   vector<CallSlotArrays> servingCall_;
 
    /// The time that the call being served was answered by the server
+   /// (simulation step number)
    vector<vector<uint64_t>> answerTime_;
 
-   /// The countdown until the server is available to take another call
+   /// The countdown until the server is available to take another call, in
+   /// simulation steps. For responders it is set from the driving time (computed
+   /// in seconds) plus the on-site time, so it is only correct when a step is 1 s
+   /// (see issue #974).
    vector<vector<int>> serverCountdown_;
 
    /// The InputManager holds all the Input Events for the simulation
@@ -217,7 +222,7 @@ protected:
    /// @param call         The call that needs a Responder
    /// @param vertexIdx    The index of the vertex serving the call (A PSAP)
    /// @return    The index of the outgoing edge to the closest Responder
-   BGSIZE getEdgeToClosestResponder(const Call &call, BGSIZE vertexIdx);
+   BGSIZE getEdgeToClosestResponder(int responderType, BGFLOAT x, BGFLOAT y, BGSIZE vertexIdx);
 
    /// The number of vertices that needs device noise. Only caller regions need noise for determining
    /// redial so this is meant to help save memory. A member variable is used so that we don't have to
@@ -309,21 +314,21 @@ protected:
 struct All911VerticesDeviceProperties : public AllVerticesDeviceProperties {
    /// Index each vertex and record it's type
    int *vertexType_;
-   /// The starting time for every call
+   /// The starting time for every call (simulation step number)
    //vector<EventBuffer<uint64_t>> beginTimeHistory_;
    uint64_t **beginTimeHistory_;
    int *beginTimeHistoryBufferFront_;
    int *beginTimeHistoryBufferEnd_;
    int *beginTimeHistoryEpochStart_;
    int *beginTimeHistoryNumElementsInEpoch_;
-   /// The answer time for every call
+   /// The answer time for every call (simulation step number)
    //vector<EventBuffer<uint64_t>> answerTimeHistory_;
    uint64_t **answerTimeHistory_;
    int *answerTimeHistoryBufferFront_;
    int *answerTimeHistoryBufferEnd_;
    int *answerTimeHistoryEpochStart_;
    int *answerTimeHistoryNumElementsInEpoch_;
-   /// The end time for every call
+   /// The end time for every call (simulation step number)
    //vector<EventBuffer<uint64_t>> endTimeHistory_;
    uint64_t **endTimeHistory_;
    int *endTimeHistoryBufferFront_;
@@ -337,14 +342,14 @@ struct All911VerticesDeviceProperties : public AllVerticesDeviceProperties {
    int *wasAbandonedHistoryBufferEnd_;
    int *wasAbandonedHistoryEpochStart_;
    int *wasAbandonedHistoryNumElementsInEpoch_;
-   /// The length of the waiting queue at every time-step
+   /// The length of the waiting queue at every time-step (number of calls)
    //vector<EventBuffer<uint64_t>> queueLengthHistory_;
    uint64_t **queueLengthHistory_;
    int *queueLengthHistoryBufferFront_;
    int *queueLengthHistoryBufferEnd_;
    int *queueLengthHistoryEpochStart_;
    int *queueLengthHistoryNumElementsInEpoch_;
-   /// The portion of servers that are busy at every time-step
+   /// The fraction of servers that are busy at every time-step (0 to 1)
    //vector<EventBuffer<double>> utilizationHistory_;
    BGFLOAT **utilizationHistory_;
    int *utilizationHistoryBufferFront_;
@@ -402,10 +407,14 @@ struct All911VerticesDeviceProperties : public AllVerticesDeviceProperties {
    int **servingCallBufferResponderType_;
 
    /// The time that the call being served was answered by the server
+   /// (simulation step number)
    //vector<vector<uint64_t>> answerTime_;
    uint64_t **answerTime_;
 
-   /// The countdown until the server is available to take another call
+   /// The countdown until the server is available to take another call, in
+   /// simulation steps. For responders it is set from the driving time (computed
+   /// in seconds) plus the on-site time, so it is only correct when a step is 1 s
+   /// (see issue #974).
    //vector<vector<int>> serverCountdown_;
    int **serverCountdown_;
 
