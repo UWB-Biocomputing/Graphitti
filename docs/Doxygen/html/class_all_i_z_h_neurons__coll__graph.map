@@ -1,0 +1,21 @@
+<map id="AllIZHNeurons" name="AllIZHNeurons">
+<area shape="rect" id="Node000001" title=" " alt="" coords="13,666,120,691"/>
+<area shape="rect" id="Node000002" href="$class_all_i_f_neurons.html" title=" " alt="" coords="104,591,202,616"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,628,82,667,79,663,126,624"/>
+<area shape="rect" id="Node000003" href="$class_all_spiking_neurons.html" title=" " alt="" coords="326,350,454,376"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,390,406,430,407,477,398,526,388,548,373,569,345,584,300,595,202,604,202,598,299,589,343,579,370,565,384,546,393,524,402,477,401,430,394,391"/>
+<area shape="rect" id="Node000004" href="$class_all_vertices.html" title=" " alt="" coords="232,184,316,210"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="294,221,384,348,380,351,289,224"/>
+<area shape="rect" id="Node000005" href="$class_recordable_vector.html" title=" " alt="" coords="189,80,360,121"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="277,136,277,184,272,184,272,136"/>
+<area shape="rect" id="Node000006" href="$class_recordable_base.html" title=" " alt="" coords="216,5,332,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="277,47,277,80,272,80,272,47"/>
+<area shape="rect" id="Node000007" href="$class_device_vector.html" title=" " alt="" coords="340,184,486,210"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="412,225,395,350,389,349,407,224"/>
+<area shape="rect" id="Node000008" href="$class_device_vector.html" title=" " alt="" coords="5,184,189,210"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="94,225,93,234,66,400,60,473,61,567,68,665,63,666,55,567,55,472,61,399,88,233,89,224"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="99,225,100,326,104,389,112,452,131,531,151,590,146,591,126,533,107,453,99,389,95,326,94,225"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="128,216,156,232,187,246,222,254,252,255,281,257,316,270,339,288,359,309,386,348,382,351,355,312,336,292,313,275,280,262,252,260,222,259,185,251,154,237,125,221"/>
+<area shape="rect" id="Node000009" href="$class_device_vector.html" title=" " alt="" coords="167,350,302,376"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="228,391,198,478,160,591,155,589,193,476,223,389"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="AllIFNeurons" name="AllIFNeurons">
+<area shape="rect" id="Node000001" title=" " alt="" coords="402,516,499,541"/>
+<area shape="rect" id="Node000002" href="$class_all_spiking_neurons.html" title=" " alt="" coords="210,350,339,376"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="300,384,439,513,436,517,296,388"/>
+<area shape="rect" id="Node000003" href="$class_all_vertices.html" title=" " alt="" coords="48,184,133,210"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,218,263,347,259,351,113,222"/>
+<area shape="rect" id="Node000004" href="$class_recordable_vector.html" title=" " alt="" coords="5,80,176,121"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="93,136,93,184,88,184,88,136"/>
+<area shape="rect" id="Node000005" href="$class_recordable_base.html" title=" " alt="" coords="32,5,149,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="93,47,93,80,88,80,88,47"/>
+<area shape="rect" id="Node000006" href="$class_device_vector.html" title=" " alt="" coords="156,184,302,210"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="231,225,233,248,251,305,271,348,266,350,246,307,228,249,226,225"/>
+<area shape="rect" id="Node000007" href="$class_device_vector.html" title=" " alt="" coords="343,184,526,210"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="438,225,453,515,447,515,433,226"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="349,218,323,236,302,263,289,295,278,350,273,349,284,293,298,260,319,232,346,214"/>
+<area shape="rect" id="Node000008" href="$class_device_vector.html" title=" " alt="" coords="520,350,656,376"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="570,389,463,517,459,513,566,385"/>
+</map>

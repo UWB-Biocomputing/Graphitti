@@ -1,0 +1,166 @@
+<map id="Simulator/Core/Simulator.h" name="Simulator/Core/Simulator.h">
+<area shape="rect" id="Node000001" title="Platform independent base class for the Brain Grid simulator. Simulator is a singleton class (a class..." alt="" coords="2388,5,2564,31"/>
+<area shape="rect" id="Node000002" href="$_conn_growth_8h.html" title="The model of the activity&#45;dependent neurite outgrowth." alt="" coords="1215,419,1367,459"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2372,21,1993,23,1749,30,1500,41,1268,60,1165,72,1074,87,999,105,942,125,907,147,898,159,895,172,895,263,897,275,903,287,928,311,965,334,1011,355,1116,391,1215,418,1214,423,1114,396,1009,360,962,338,925,315,899,290,892,277,890,263,890,171,893,157,903,143,940,120,998,99,1073,82,1164,67,1267,55,1500,36,1749,24,1993,18,2372,16"/>
+<area shape="rect" id="Node000004" href="$_conn_growth__d_8cpp.html" title="Update the weights of the Synapses in the simulation." alt="" coords="777,507,951,548"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="2373,22,2030,23,1581,30,1361,37,1168,48,1020,62,968,71,935,81,908,97,886,116,868,139,855,166,837,226,832,291,834,356,842,417,861,506,856,508,837,418,829,357,826,291,832,225,850,164,864,137,882,113,905,92,932,77,967,66,1019,57,1168,42,1361,32,1581,24,2030,17,2373,16"/>
+<area shape="rect" id="Node000010" href="$_model_8cpp.html" title="Implementation of Model for the graph&#45;based networks." alt="" coords="3608,604,3779,629"/>
+<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="2580,18,3443,36,3942,53,4151,64,4308,76,4396,78,4484,69,4649,45,4718,45,4747,50,4773,61,4793,78,4809,101,4818,132,4821,172,4821,440,4823,501,4816,526,4795,550,4381,578,3779,613,3779,607,4381,572,4792,546,4811,523,4818,500,4816,440,4816,172,4813,133,4804,104,4789,81,4770,66,4746,55,4717,50,4650,51,4485,74,4396,83,4308,82,4150,69,3942,58,3442,41,2580,24"/>
+<area shape="rect" id="Node000011" href="$_simulator_8cpp.html" title="Platform independent base class for the Brain Grid simulator. Simulator is a singleton class (a class..." alt="" coords="2916,604,3106,629"/>
+<area shape="poly" id="edge22_Node000001_Node000011" title=" " alt="" coords="2580,17,2797,21,3095,30,3434,47,3778,76,3859,78,3942,70,4096,50,4160,51,4187,57,4211,67,4230,83,4244,106,4253,135,4256,172,4256,441,4251,479,4234,512,4208,537,4173,557,4129,572,4078,583,3955,593,3810,595,3647,593,3473,593,3292,599,3107,611,3106,606,3292,593,3473,587,3647,588,3810,590,3955,588,4077,577,4128,567,4171,552,4205,533,4230,508,4245,478,4251,440,4251,172,4248,136,4239,108,4226,87,4208,72,4185,62,4159,56,4096,56,3943,76,3860,83,3777,82,3434,53,3095,35,2797,26,2579,23"/>
+<area shape="rect" id="Node000013" href="$_conn_static_8h.html" title="The model of the small world network." alt="" coords="352,419,504,459"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="2373,23,1960,29,1410,40,915,58,749,69,696,75,669,82,636,98,612,116,596,139,591,172,591,263,587,290,578,315,564,338,547,359,506,394,467,420,464,416,503,390,543,355,560,335,573,313,582,289,586,263,586,171,591,137,608,112,634,93,667,76,695,70,748,63,915,52,1410,35,1960,24,2373,18"/>
+<area shape="rect" id="Node000016" href="$_c_p_u_model_8cpp.html" title="Implementation of Model for graph&#45;based networks." alt="" coords="3968,515,4166,540"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="2580,21,2991,38,3531,69,3788,90,4002,113,4085,126,4149,140,4190,154,4201,162,4205,171,4205,352,4202,380,4192,406,4178,431,4160,454,4122,491,4087,517,4084,512,4118,487,4156,450,4173,428,4187,404,4197,379,4200,351,4200,172,4197,166,4187,159,4148,145,4084,131,4001,118,3787,95,3531,75,2990,43,2580,26"/>
+<area shape="rect" id="Node000017" href="$_serializer_8h.html" title="Provides serialization and deserialization functionality using the Cereal library." alt="" coords="529,426,703,452"/>
+<area shape="poly" id="edge19_Node000001_Node000017" title=" " alt="" coords="2372,23,1971,30,1438,41,960,58,799,69,749,75,722,82,689,98,663,115,647,138,641,172,641,263,634,357,621,426,616,425,628,357,636,263,636,171,642,136,660,112,686,93,721,76,748,70,799,64,959,53,1438,36,1971,24,2372,18"/>
+<area shape="rect" id="Node000018" href="$_all_edges_8h.html" title="An interface and top level implementation for edge classes." alt="" coords="1586,79,1767,105"/>
+<area shape="poly" id="edge23_Node000001_Node000018" title=" " alt="" coords="2373,31,1767,85,1767,80,2372,26"/>
+<area shape="rect" id="Node000029" href="$_all_d_s_synapses__d_8cpp.html" title="A container of all DS synapse data." alt="" coords="1961,419,2116,459"/>
+<area shape="poly" id="edge106_Node000001_Node000029" title=" " alt="" coords="2475,47,2463,114,2436,202,2417,249,2392,294,2362,336,2325,373,2117,423,2116,418,2323,368,2358,333,2388,291,2412,246,2431,200,2457,112,2470,46"/>
+<area shape="rect" id="Node000030" href="$_all_dynamic_s_t_d_p_synapses__d_8cpp.html" title="A container of all dynamic STDP synapse data." alt="" coords="2141,419,2361,459"/>
+<area shape="poly" id="edge107_Node000001_Node000030" title=" " alt="" coords="2486,46,2498,103,2504,172,2504,263,2500,294,2487,321,2469,345,2445,366,2389,398,2331,421,2330,416,2387,394,2442,361,2465,341,2483,318,2495,292,2499,263,2499,172,2493,104,2481,47"/>
+<area shape="rect" id="Node000032" href="$_all_spiking_synapses__d_8cpp_source.html" title=" " alt="" coords="48,419,227,459"/>
+<area shape="poly" id="edge108_Node000001_Node000032" title=" " alt="" coords="2372,23,2003,29,1496,39,987,57,776,68,615,82,533,84,449,76,295,56,232,56,206,62,183,72,165,87,152,108,143,136,140,172,140,263,140,418,135,418,135,263,135,172,138,135,147,106,161,83,180,67,204,57,232,51,296,51,450,71,533,78,615,76,775,63,987,51,1495,34,2003,23,2372,18"/>
+<area shape="rect" id="Node000035" href="$_all911_vertices__d_8cpp.html" title="Specialization of the AllVertices class for the NG911 network." alt="" coords="3437,419,3630,459"/>
+<area shape="poly" id="edge111_Node000001_Node000035" title=" " alt="" coords="2580,19,2746,33,2847,47,2955,68,3066,96,3177,133,3285,180,3384,239,3417,271,3457,321,3523,417,3519,420,3452,324,3413,275,3381,243,3282,185,3175,138,3065,101,2954,73,2846,52,2745,38,2580,24"/>
+<area shape="rect" id="Node000036" href="$_all_i_f_neurons__d_8cpp.html" title="A container of all Integate and Fire (IF) neuron data." alt="" coords="2386,419,2564,459"/>
+<area shape="poly" id="edge112_Node000001_Node000036" title=" " alt="" coords="2499,42,2517,67,2535,98,2549,134,2555,171,2555,263,2553,295,2547,320,2523,372,2493,420,2488,417,2518,369,2542,318,2548,294,2550,263,2550,172,2544,135,2531,101,2513,70,2495,45"/>
+<area shape="rect" id="Node000037" href="$_all_i_z_h_neurons__d_8cpp.html" title="A container of all Izhikevich neuron data." alt="" coords="2938,419,3126,459"/>
+<area shape="poly" id="edge113_Node000001_Node000037" title=" " alt="" coords="2575,32,2680,52,2788,82,2835,101,2873,122,2899,145,2906,158,2908,171,2908,263,2911,287,2918,311,2944,354,2976,389,3007,416,3004,420,2972,393,2939,357,2913,313,2906,288,2903,263,2903,172,2901,160,2894,148,2870,126,2833,106,2787,87,2679,58,2574,37"/>
+<area shape="rect" id="Node000038" href="$_all_spiking_neurons__d_8cpp_source.html" title=" " alt="" coords="930,419,1140,459"/>
+<area shape="poly" id="edge114_Node000001_Node000038" title=" " alt="" coords="2373,23,2043,28,1615,38,1222,55,1080,67,997,82,962,96,931,113,905,134,885,157,872,184,865,214,866,246,876,281,900,324,933,362,969,393,1003,416,1000,420,966,397,929,366,896,327,871,283,861,247,860,213,867,182,881,154,901,130,928,109,959,91,995,76,1079,62,1222,50,1615,32,2043,22,2373,18"/>
+<area shape="rect" id="Node000069" href="$_all_vertices_8h.html" title="A container of the base class of all vertex data." alt="" coords="2177,153,2306,193"/>
+<area shape="poly" id="edge110_Node000001_Node000069" title=" " alt="" coords="2446,42,2273,154,2270,150,2444,37"/>
+<area shape="rect" id="Node000074" href="$_i_s_input_8h.html" title="An interface for stimulus input classes." alt="" coords="4290,419,4438,459"/>
+<area shape="poly" id="edge109_Node000001_Node000074" title=" " alt="" coords="2580,18,2990,22,3537,33,4029,50,4194,62,4246,69,4273,77,4302,95,4321,114,4333,139,4336,172,4336,263,4339,307,4345,350,4361,418,4356,419,4340,351,4334,307,4331,263,4331,172,4327,140,4317,117,4298,99,4271,81,4244,74,4193,67,4028,55,3537,38,2990,28,2580,23"/>
+<area shape="rect" id="Node000003" href="$_conn_growth_8cpp.html" title="The model of the activity&#45;dependent neurite outgrowth." alt="" coords="1540,507,1700,548"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1381,461,1546,504,1545,509,1380,466"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1200,461,952,511,951,506,1199,456"/>
+<area shape="rect" id="Node000005" href="$_serializer_8cpp.html" title="Provides serialization and deserialization functionality using the Cereal library." alt="" coords="975,515,1164,540"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1227,468,1101,517,1099,512,1225,463"/>
+<area shape="rect" id="Node000006" href="$_layout_neuro_8cpp.html" title="The Layout class defines the layout of vertices in neural networks." alt="" coords="1351,507,1516,548"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="1337,465,1403,505,1400,509,1334,470"/>
+<area shape="rect" id="Node000007" href="$_xml_recorder_8cpp.html" title="An implementation for recording variable information on xml file." alt="" coords="1188,507,1327,548"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="1280,475,1268,508,1263,506,1275,473"/>
+<area shape="rect" id="Node000008" href="$_factory_8h.html" title="A factory template for creating factory class for any subsystem that requires a factory to create a (..." alt="" coords="2843,515,3008,540"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="1383,448,1480,457,1686,468,1860,471,2157,470,2299,469,2453,473,2626,484,2831,505,2874,512,2873,517,2830,510,2626,490,2452,479,2299,475,2157,475,1860,477,1686,473,1480,462,1382,453"/>
+<area shape="rect" id="Node000009" href="$_connections_8cpp.html" title="Methods for creating and updating connections." alt="" coords="1592,596,1744,637"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="2858,546,2831,551,2675,568,2516,583,2205,602,1936,613,1745,617,1745,612,1936,608,2205,597,2515,577,2675,563,2830,545,2857,541"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="3001,541,3027,545,3162,563,3268,573,3510,593,3608,603,3608,609,3509,599,3268,578,3162,568,3026,551,3000,546"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="2950,550,3001,601,2997,605,2946,553"/>
+<area shape="rect" id="Node000012" href="$_layout_8cpp.html" title="The Layout class defines the layout of neurons in neural networks." alt="" coords="3304,604,3497,629"/>
+<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="3005,541,3027,545,3332,600,3331,605,3026,551,3004,546"/>
+<area shape="poly" id="edge16_Node000013_Node000008" title=" " alt="" coords="520,457,703,475,871,488,1025,495,1169,498,1432,494,1677,482,1922,471,2184,466,2327,469,2482,475,2649,487,2831,505,2874,512,2873,517,2830,510,2648,492,2481,481,2327,474,2184,472,1922,476,1677,488,1432,499,1169,503,1025,500,870,493,703,480,519,462"/>
+<area shape="rect" id="Node000014" href="$_conn_static_8cpp.html" title="This class manages the Connections of the Neuro STDP network." alt="" coords="5,507,158,548"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="338,466,158,510,157,505,336,460"/>
+<area shape="rect" id="Node000015" href="$_core_8cpp.html" title="Orchestrates most functionality in the simulation." alt="" coords="440,515,603,540"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="462,468,511,513,507,517,458,472"/>
+<area shape="poly" id="edge21_Node000017_Node000005" title=" " alt="" coords="695,453,1006,512,1005,517,694,458"/>
+<area shape="poly" id="edge20_Node000017_Node000015" title=" " alt="" coords="594,464,536,516,533,513,590,460"/>
+<area shape="poly" id="edge38_Node000018_Node000003" title=" " alt="" coords="1591,111,1532,129,1472,156,1416,193,1392,216,1372,243,1359,269,1354,294,1355,318,1364,343,1379,369,1400,396,1461,457,1500,485,1544,504,1542,509,1497,490,1457,461,1396,400,1375,372,1359,345,1350,319,1348,293,1354,267,1367,240,1388,213,1412,189,1469,151,1531,124,1589,106"/>
+<area shape="poly" id="edge24_Node000018_Node000009" title=" " alt="" coords="1590,111,1285,165,888,246,695,291,529,337,406,381,365,401,342,420,337,430,336,438,343,458,358,490,375,513,397,530,429,546,457,554,499,562,619,575,954,595,1318,606,1592,611,1591,617,1317,612,954,600,619,580,498,567,455,559,427,550,395,534,371,516,353,493,338,460,331,438,332,428,338,417,362,397,403,376,527,332,694,286,887,241,1284,160,1589,105"/>
+<area shape="poly" id="edge39_Node000018_Node000014" title=" " alt="" coords="1570,98,1429,103,1251,113,1056,130,861,155,660,187,504,215,430,234,352,258,265,290,164,332,83,364,53,384,27,420,22,442,29,465,43,487,61,505,57,509,39,490,24,467,17,442,22,418,49,380,80,359,162,328,263,285,350,253,428,229,503,210,659,181,860,150,1055,124,1251,107,1428,97,1570,92"/>
+<area shape="rect" id="Node000019" href="$_connections_8h.html" title="The base class of all connections classes." alt="" coords="2589,330,2742,371"/>
+<area shape="poly" id="edge25_Node000018_Node000019" title=" " alt="" coords="1682,119,1699,210,1712,253,1728,280,1760,285,1838,293,2081,311,2589,342,2589,347,2081,316,1837,298,1759,291,1725,284,1707,256,1694,211,1677,120"/>
+<area shape="rect" id="Node000024" href="$_c_p_u_model_8h.html" title="Implementation of Model for execution on CPU (single core)." alt="" coords="3805,426,3990,452"/>
+<area shape="poly" id="edge40_Node000018_Node000024" title=" " alt="" coords="1783,91,2235,96,2543,103,2875,115,3208,134,3519,160,3659,176,3785,194,3894,215,3984,239,4031,253,4069,267,4101,290,4129,329,4136,351,4133,370,4121,386,4101,400,4050,419,3991,431,3990,426,4048,414,4099,395,4117,383,4128,368,4131,351,4124,331,4097,294,4067,272,4030,258,3982,244,3893,220,3784,199,3658,181,3518,165,3207,139,2875,121,2543,108,2235,101,1783,96"/>
+<area shape="rect" id="Node000026" href="$_g_p_u_model_8cpp.html" title="Implementation of Model for the graph&#45;based networks." alt="" coords="1492,426,1692,452"/>
+<area shape="poly" id="edge41_Node000018_Node000026" title=" " alt="" coords="1666,120,1653,153,1632,234,1615,313,1596,426,1591,425,1610,312,1626,233,1648,152,1661,118"/>
+<area shape="rect" id="Node000027" href="$_g_p_u_model_8h.html" title="Implementation of Model for the graph&#45;based networks." alt="" coords="1946,338,2132,363"/>
+<area shape="poly" id="edge42_Node000018_Node000027" title=" " alt="" coords="1671,120,1663,156,1659,199,1665,242,1673,262,1685,280,1701,293,1726,305,1792,323,1870,335,1946,342,1945,347,1869,340,1791,328,1724,310,1698,298,1681,284,1668,265,1660,244,1654,199,1658,155,1665,119"/>
+<area shape="rect" id="Node000039" href="$_all_edges_8cpp.html" title="A container of all edge data." alt="" coords="1738,249,1934,274"/>
+<area shape="poly" id="edge56_Node000018_Node000039" title=" " alt="" coords="1700,114,1827,247,1823,250,1696,118"/>
+<area shape="rect" id="Node000040" href="$_all911_edges_8h.html" title="Specialization of the AllEdges class for the NG911 network." alt="" coords="3164,330,3325,371"/>
+<area shape="poly" id="edge57_Node000018_Node000040" title=" " alt="" coords="1783,94,2073,112,2216,128,2274,139,2318,150,2338,160,2351,170,2364,181,2383,191,2488,228,2598,258,2708,283,2817,303,3014,329,3163,342,3163,347,3013,334,2816,308,2707,288,2596,263,2486,233,2380,196,2361,186,2348,175,2335,164,2317,155,2273,144,2215,134,2072,118,1782,100"/>
+<area shape="rect" id="Node000042" href="$_all_neuro_edges_8h.html" title="A container of all edge data." alt="" coords="174,330,330,371"/>
+<area shape="poly" id="edge62_Node000018_Node000042" title=" " alt="" coords="1570,96,1448,100,1298,110,1136,128,975,155,943,164,918,174,861,196,331,332,329,327,859,191,916,169,941,159,974,150,1135,122,1298,105,1447,95,1570,91"/>
+<area shape="poly" id="edge65_Node000018_Node000069" title=" " alt="" coords="1779,105,2177,160,2176,165,1778,110"/>
+<area shape="poly" id="edge30_Node000019_Node000002" title=" " alt="" coords="2574,359,1480,421,1367,432,1367,427,1480,416,2574,354"/>
+<area shape="poly" id="edge26_Node000019_Node000009" title=" " alt="" coords="2649,386,2619,426,2600,446,2577,462,2508,491,2414,518,2302,541,2180,561,1936,592,1745,611,1744,606,1935,587,2179,556,2301,536,2413,512,2507,486,2575,457,2596,442,2615,423,2645,383"/>
+<area shape="poly" id="edge37_Node000019_Node000010" title=" " alt="" coords="2727,375,2926,457,3115,508,3305,549,3476,580,3608,601,3608,606,3475,585,3304,554,3114,513,2925,462,2725,380"/>
+<area shape="poly" id="edge31_Node000019_Node000013" title=" " alt="" coords="2574,360,2324,373,1929,381,1420,386,912,396,693,406,518,421,505,423,504,418,517,416,693,401,912,391,1420,380,1929,376,2324,368,2574,355"/>
+<area shape="rect" id="Node000020" href="$_connections911_8h.html" title="This class manages the Connections of the NG911 network." alt="" coords="2639,419,2812,459"/>
+<area shape="poly" id="edge27_Node000019_Node000020" title=" " alt="" coords="2690,382,2714,417,2710,420,2686,385"/>
+<area shape="poly" id="edge32_Node000019_Node000024" title=" " alt="" coords="2757,355,3642,416,3805,428,3805,433,3641,421,2757,360"/>
+<area shape="poly" id="edge36_Node000019_Node000026" title=" " alt="" coords="2574,360,2124,387,1882,405,1704,421,1658,428,1657,423,1704,416,1881,400,2124,382,2574,354"/>
+<area shape="poly" id="edge29_Node000020_Node000008" title=" " alt="" coords="2786,463,2899,512,2897,517,2784,468"/>
+<area shape="rect" id="Node000021" href="$_connections911_8cpp.html" title="This class manages the Connections of the NG911 network." alt="" coords="2632,507,2819,548"/>
+<area shape="poly" id="edge28_Node000020_Node000021" title=" " alt="" coords="2728,475,2728,507,2723,507,2723,475"/>
+<area shape="poly" id="edge34_Node000024_Node000011" title=" " alt="" coords="3821,458,3073,606,3072,600,3820,453"/>
+<area shape="poly" id="edge33_Node000024_Node000016" title=" " alt="" coords="3936,457,4044,512,4042,517,3934,462"/>
+<area shape="rect" id="Node000025" href="$_host_s_input_poisson_8cpp.html" title="A class that performs stimulus input (implementation Poisson)." alt="" coords="3731,507,3893,548"/>
+<area shape="poly" id="edge35_Node000024_Node000025" title=" " alt="" coords="3877,465,3833,509,3829,505,3873,461"/>
+<area shape="poly" id="edge44_Node000027_Node000005" title=" " alt="" coords="1931,355,1753,359,1542,370,1344,390,1264,404,1204,421,1086,517,1082,512,1202,416,1263,399,1343,384,1542,365,1753,354,1931,350"/>
+<area shape="poly" id="edge45_Node000027_Node000011" title=" " alt="" coords="2005,374,1978,392,1955,414,1945,436,1945,447,1952,458,1980,483,2018,505,2066,525,2120,542,2248,570,2391,589,2539,602,2682,609,2915,613,2915,619,2682,615,2538,607,2390,595,2247,575,2119,547,2064,530,2016,510,1977,487,1947,461,1940,449,1939,435,1951,411,1974,388,2001,369"/>
+<area shape="poly" id="edge43_Node000027_Node000026" title=" " alt="" coords="1961,369,1656,428,1655,423,1960,364"/>
+<area shape="rect" id="Node000028" href="$_all911_edges__d_8cpp.html" title="Specialization of the AllEdges class for the NG911 network." alt="" coords="3150,419,3312,459"/>
+<area shape="poly" id="edge46_Node000027_Node000028" title=" " alt="" coords="2113,364,2143,368,2294,382,2422,389,2641,390,2860,392,2988,400,3139,416,3150,418,3149,423,3139,421,2988,405,2860,397,2641,395,2422,394,2294,388,2143,373,2112,369"/>
+<area shape="poly" id="edge47_Node000027_Node000029" title=" " alt="" coords="2042,379,2042,419,2036,419,2036,379"/>
+<area shape="poly" id="edge48_Node000027_Node000030" title=" " alt="" coords="2084,367,2204,416,2202,421,2082,372"/>
+<area shape="rect" id="Node000031" href="$_all_s_t_d_p_synapses__d_8cpp.html" title="A container of all STDP synapse data." alt="" coords="1716,419,1887,459"/>
+<area shape="poly" id="edge49_Node000027_Node000031" title=" " alt="" coords="1992,371,1856,421,1854,416,1990,366"/>
+<area shape="poly" id="edge50_Node000027_Node000032" title=" " alt="" coords="1931,357,1260,376,804,395,340,421,227,431,227,426,340,416,804,390,1259,371,1931,351"/>
+<area shape="rect" id="Node000033" href="$_gpu_s_input_poisson_8h.html" title="A class that performs stimulus input (implementation Poisson on GPU)." alt="" coords="4046,596,4194,637"/>
+<area shape="poly" id="edge51_Node000027_Node000033" title=" " alt="" coords="2114,364,2143,368,2247,378,2335,382,2485,381,2558,381,2635,385,2723,396,2825,416,2854,425,2876,436,2898,447,2926,457,3085,494,3249,525,3413,550,3570,570,3849,597,4046,609,4046,614,3849,602,3570,575,3412,555,3248,530,3084,499,2925,462,2895,452,2874,441,2852,430,2824,421,2722,401,2635,390,2558,386,2486,386,2335,387,2246,384,2143,373,2113,369"/>
+<area shape="poly" id="edge52_Node000027_Node000035" title=" " alt="" coords="2112,364,2143,368,2322,385,2474,395,2733,401,2992,402,3144,406,3324,416,3437,425,3437,431,3324,421,3144,412,2992,407,2733,406,2474,400,2322,391,2143,373,2112,369"/>
+<area shape="poly" id="edge53_Node000027_Node000036" title=" " alt="" coords="2116,364,2386,417,2385,423,2115,369"/>
+<area shape="poly" id="edge54_Node000027_Node000037" title=" " alt="" coords="2114,364,2143,368,2346,388,2505,396,2664,402,2868,416,2938,423,2937,429,2868,421,2664,407,2505,401,2346,393,2143,373,2113,369"/>
+<area shape="poly" id="edge55_Node000027_Node000038" title=" " alt="" coords="1931,360,1587,382,1373,400,1159,421,1140,424,1140,418,1159,416,1373,394,1587,377,1931,355"/>
+<area shape="poly" id="edge60_Node000040_Node000008" title=" " alt="" coords="3311,375,3342,392,3367,413,3375,424,3379,436,3378,449,3370,461,3328,471,3234,486,3008,518,3008,513,3233,481,3327,466,3367,457,3373,447,3374,437,3370,426,3363,416,3339,397,3309,380"/>
+<area shape="poly" id="edge58_Node000040_Node000021" title=" " alt="" coords="3290,378,3311,396,3328,417,3335,439,3333,451,3326,461,3314,469,3295,475,3239,486,3084,498,2831,510,2820,512,2819,506,2831,505,3084,493,3239,480,3294,470,3312,464,3322,457,3328,449,3330,440,3323,420,3307,400,3286,382"/>
+<area shape="poly" id="edge59_Node000040_Node000028" title=" " alt="" coords="3241,387,3236,419,3231,418,3236,386"/>
+<area shape="poly" id="edge61_Node000040_Node000035" title=" " alt="" coords="3325,373,3469,416,3467,421,3324,378"/>
+<area shape="poly" id="edge63_Node000042_Node000014" title=" " alt="" coords="160,359,126,366,93,378,63,396,38,420,33,430,31,441,37,464,49,486,64,505,60,509,45,489,32,466,26,441,28,429,34,417,59,392,90,373,124,361,159,353"/>
+<area shape="poly" id="edge64_Node000042_Node000032" title=" " alt="" coords="216,382,165,420,162,416,212,378"/>
+<area shape="poly" id="edge66_Node000069_Node000009" title=" " alt="" coords="2162,179,1817,198,1594,217,1370,244,1276,263,1182,285,1107,294,1048,296,991,304,960,315,924,332,866,368,826,403,795,447,768,508,761,529,762,538,767,546,783,556,809,566,889,581,997,593,1122,601,1383,610,1592,612,1591,618,1382,616,1121,607,996,598,888,586,808,571,780,561,764,550,757,539,756,529,763,506,791,444,822,399,863,364,922,328,957,310,989,299,1047,290,1107,288,1181,279,1275,257,1369,239,1594,212,1817,193,2162,174"/>
+<area shape="poly" id="edge68_Node000069_Node000014" title=" " alt="" coords="2162,181,1800,203,1564,221,1326,244,1023,280,722,333,529,369,446,389,341,421,128,509,126,504,339,416,445,384,528,364,721,327,1022,275,1325,239,1564,216,1799,197,2162,176"/>
+<area shape="poly" id="edge67_Node000069_Node000019" title=" " alt="" coords="2285,199,2353,240,2433,280,2513,308,2590,329,2588,334,2511,313,2431,284,2350,245,2282,204"/>
+<area shape="poly" id="edge69_Node000069_Node000024" title=" " alt="" coords="2321,184,2382,191,2645,193,3148,195,3412,199,3645,207,3817,220,3870,228,3896,239,3912,261,3921,286,3925,313,3925,340,3916,390,3905,427,3900,425,3911,389,3919,340,3920,313,3916,288,3908,264,3893,243,3868,234,3816,225,3645,212,3412,204,3147,200,2645,198,2381,196,2321,189"/>
+<area shape="poly" id="edge70_Node000069_Node000026" title=" " alt="" coords="2180,202,1623,428,1621,423,2178,197"/>
+<area shape="poly" id="edge71_Node000069_Node000027" title=" " alt="" coords="2210,205,2055,339,2051,335,2206,201"/>
+<area shape="poly" id="edge80_Node000069_Node000039" title=" " alt="" coords="2163,194,1894,251,1893,246,2162,189"/>
+<area shape="rect" id="Node000070" href="$_model_8h.html" title="Implementation of Model for graph&#45;based networks." alt="" coords="3958,338,4114,363"/>
+<area shape="poly" id="edge72_Node000069_Node000070" title=" " alt="" coords="2321,184,2382,191,2492,194,2676,194,3166,193,3423,195,3654,203,3834,216,3898,226,3940,239,3972,260,3998,286,4032,336,4028,339,3994,290,3968,264,3938,244,3897,232,3834,222,3653,208,3422,201,3166,198,2676,199,2491,199,2381,196,2321,189"/>
+<area shape="rect" id="Node000059" href="$_all_s_t_d_p_synapses_8cpp.html" title="A container of all STDP synapse data." alt="" coords="2155,330,2312,371"/>
+<area shape="poly" id="edge81_Node000069_Node000059" title=" " alt="" coords="2243,209,2237,330,2232,329,2237,209"/>
+<area shape="rect" id="Node000082" href="$_layout_8h.html" title="The Layout class defines the layout for both the neural and 911 simuations." alt="" coords="3704,249,3883,274"/>
+<area shape="poly" id="edge82_Node000069_Node000082" title=" " alt="" coords="2321,184,2382,191,2581,204,2749,210,3037,209,3175,209,3324,211,3492,220,3691,239,3737,246,3736,251,3691,244,3492,226,3324,217,3175,214,3037,215,2749,216,2580,210,2381,196,2321,189"/>
+<area shape="rect" id="Node000086" href="$_recorder_8h.html" title="An interface for recording variables/data acquisition system." alt="" coords="3540,241,3679,282"/>
+<area shape="poly" id="edge88_Node000069_Node000086" title=" " alt="" coords="2321,184,2382,191,2555,203,2702,208,2952,207,3073,207,3202,210,3349,220,3522,239,3540,241,3539,247,3521,244,3349,225,3202,216,3073,212,2952,213,2702,213,2555,208,2381,196,2321,189"/>
+<area shape="rect" id="Node000087" href="$_all_vertices_8cpp.html" title="A container of the base class of all vertex data." alt="" coords="3501,330,3630,371"/>
+<area shape="poly" id="edge94_Node000069_Node000087" title=" " alt="" coords="2321,184,2382,191,2480,196,2602,198,2885,198,3031,201,3168,207,3288,219,3384,239,3430,257,3474,280,3543,327,3540,332,3471,285,3428,262,3382,244,3287,224,3167,212,3031,206,2885,204,2602,203,2479,201,2381,196,2321,189"/>
+<area shape="rect" id="Node000088" href="$_all911_vertices_8h.html" title="Specialization of the AllVertices class for the NG911 network." alt="" coords="3206,241,3370,282"/>
+<area shape="poly" id="edge95_Node000069_Node000088" title=" " alt="" coords="2321,183,2382,191,2616,213,2847,231,3206,253,3205,259,2847,236,2615,218,2381,196,2321,189"/>
+<area shape="rect" id="Node000064" href="$_all_spiking_neurons_8h.html" title="A container of all spiking neuron data." alt="" coords="1382,241,1563,282"/>
+<area shape="poly" id="edge99_Node000069_Node000064" title=" " alt="" coords="2162,186,1563,253,1563,248,2162,181"/>
+<area shape="poly" id="edge74_Node000070_Node000001" title=" " alt="" coords="4027,324,4010,282,3997,261,3981,243,3917,194,3858,159,3802,136,3746,121,3624,104,3470,82,3391,70,3286,60,3032,44,2565,25,2565,19,3032,38,3286,55,3391,65,3471,76,3625,98,3747,116,3804,131,3861,154,3920,189,3985,239,4002,258,4015,280,4032,322"/>
+<area shape="poly" id="edge73_Node000070_Node000010" title=" " alt="" coords="4071,370,4120,404,4167,449,4184,474,4193,500,4193,525,4179,550,4159,561,4124,571,4018,589,3779,612,3779,607,4018,583,4122,566,4157,556,4176,546,4188,524,4188,501,4179,477,4162,453,4116,408,4068,374"/>
+<area shape="poly" id="edge75_Node000070_Node000074" title=" " alt="" coords="4098,365,4291,416,4290,421,4096,370"/>
+<area shape="rect" id="Node000075" href="$_f_s_input_8h.html" title="A factoy class for stimulus input classes." alt="" coords="4634,507,4782,548"/>
+<area shape="poly" id="edge76_Node000074_Node000075" title=" " alt="" coords="4454,460,4635,505,4633,510,4452,465"/>
+<area shape="rect" id="Node000053" href="$_s_input_poisson_8h.html" title="A class that performs stimulus input (implementation Poisson)." alt="" coords="4290,507,4438,548"/>
+<area shape="poly" id="edge77_Node000074_Node000053" title=" " alt="" coords="4367,475,4367,507,4362,507,4362,475"/>
+<area shape="rect" id="Node000076" href="$_s_input_regular_8h.html" title="A class that performs stimulus input (implementation Regular)." alt="" coords="4462,507,4610,548"/>
+<area shape="poly" id="edge79_Node000074_Node000076" title=" " alt="" coords="4418,464,4498,505,4496,509,4415,469"/>
+<area shape="poly" id="edge78_Node000053_Node000033" title=" " alt="" coords="4296,556,4177,598,4175,593,4294,551"/>
+<area shape="poly" id="edge86_Node000082_Node000012" title=" " alt="" coords="3824,282,3933,360,4004,417,4010,439,4004,461,3958,508,3907,550,3846,565,3739,580,3498,608,3497,603,3739,575,3845,560,3904,546,3954,504,3999,458,4005,439,3999,420,3930,365,3821,286"/>
+<area shape="poly" id="edge83_Node000082_Node000019" title=" " alt="" coords="3720,280,3691,285,3418,313,3149,332,2742,350,2742,344,3148,327,3418,307,3691,279,3719,275"/>
+<area shape="poly" id="edge84_Node000082_Node000024" title=" " alt="" coords="3808,287,3853,369,3891,424,3886,427,3849,372,3803,289"/>
+<area shape="poly" id="edge87_Node000082_Node000035" title=" " alt="" coords="3767,286,3643,373,3567,420,3565,416,3640,368,3764,282"/>
+<area shape="poly" id="edge85_Node000082_Node000070" title=" " alt="" coords="3843,278,4003,334,4001,339,3841,283"/>
+<area shape="poly" id="edge92_Node000086_Node000008" title=" " alt="" coords="3636,293,3660,331,3679,375,3684,398,3684,420,3679,442,3666,461,3638,471,3579,480,3399,498,3008,524,3008,519,3398,493,3579,475,3637,466,3663,457,3674,440,3679,420,3678,398,3674,376,3655,333,3632,296"/>
+<area shape="poly" id="edge90_Node000086_Node000010" title=" " alt="" coords="3655,290,3672,308,3687,329,3701,367,3710,407,3714,448,3714,488,3708,557,3699,604,3694,603,3702,557,3709,487,3709,448,3705,408,3696,368,3682,331,3668,311,3651,294"/>
+<area shape="poly" id="edge89_Node000086_Node000019" title=" " alt="" coords="3525,273,2742,345,2742,339,3524,268"/>
+<area shape="poly" id="edge91_Node000086_Node000070" title=" " alt="" coords="3695,280,3971,334,3970,340,3694,285"/>
+<area shape="poly" id="edge93_Node000086_Node000087" title=" " alt="" coords="3595,297,3578,331,3573,328,3590,295"/>
+<area shape="poly" id="edge97_Node000088_Node000008" title=" " alt="" coords="3334,288,3407,328,3490,368,3514,376,3535,379,3575,381,3610,388,3627,399,3644,417,3653,439,3651,450,3643,461,3616,471,3560,480,3386,498,3008,524,3008,519,3386,492,3559,475,3615,466,3640,457,3646,448,3647,440,3639,420,3624,403,3608,393,3574,386,3535,384,3512,381,3489,373,3404,333,3332,292"/>
+<area shape="poly" id="edge98_Node000088_Node000035" title=" " alt="" coords="3315,292,3352,331,3396,369,3440,395,3484,416,3482,421,3438,400,3393,373,3348,335,3312,296"/>
+<area shape="poly" id="edge96_Node000088_Node000040" title=" " alt="" coords="3274,297,3256,331,3252,328,3269,295"/>
+<area shape="poly" id="edge100_Node000064_Node000003" title=" " alt="" coords="1466,297,1461,333,1459,375,1465,418,1482,458,1510,485,1545,504,1542,509,1507,490,1478,461,1460,420,1454,375,1456,333,1461,296"/>
+<area shape="poly" id="edge101_Node000064_Node000004" title=" " alt="" coords="1367,284,1363,285,1268,295,1194,299,1121,307,1030,333,983,348,947,363,916,384,885,420,874,441,868,465,866,507,860,507,863,464,869,440,881,417,912,380,944,358,981,343,1029,327,1120,302,1193,293,1268,290,1362,279,1366,279"/>
+<area shape="poly" id="edge104_Node000064_Node000007" title=" " alt="" coords="1367,288,1236,318,1095,354,978,390,940,406,919,421,884,464,864,487,860,491,872,489,910,483,971,481,1059,486,1177,505,1188,507,1187,512,1176,510,1059,491,971,486,910,489,873,494,855,494,859,484,880,461,916,417,937,402,977,385,1094,348,1234,313,1365,283"/>
+<area shape="poly" id="edge102_Node000064_Node000027" title=" " alt="" coords="1578,276,1959,334,1959,340,1578,282"/>
+<area shape="poly" id="edge105_Node000064_Node000038" title=" " alt="" coords="1410,291,1085,421,1083,416,1408,286"/>
+<area shape="poly" id="edge103_Node000064_Node000059" title=" " alt="" coords="1579,270,1907,302,2145,327,2155,329,2154,334,2144,333,1906,307,1578,276"/>
+</map>

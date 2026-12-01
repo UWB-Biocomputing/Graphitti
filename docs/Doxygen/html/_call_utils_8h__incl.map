@@ -1,0 +1,22 @@
+<map id="Simulator/Utils/CallUtils.h" name="Simulator/Utils/CallUtils.h">
+<area shape="rect" id="Node000001" title="Helpers for NG911 call field vectors and responder type conversion." alt="" coords="172,5,342,31"/>
+<area shape="rect" id="Node000002" href="$_b_g_types_8h.html" title="Used to define uniform data type sizes based for all operating systems. Also used to test the speed o..." alt="" coords="5,153,91,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,34,154,52,106,81,80,109,62,140,57,137,76,106,102,77,152,48,203,29"/>
+<area shape="rect" id="Node000003" href="$_input_event_8h.html" title="Structs to hold InputEvent attributes read from input files." alt="" coords="127,79,220,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,34,201,71,197,67,241,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="124,153,185,178"/>
+<area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="188,34,148,52,131,64,117,80,112,95,115,110,133,140,129,142,110,112,107,94,112,78,127,61,145,47,186,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="220,153,273,178"/>
+<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="259,32,251,137,246,137,254,31"/>
+<area shape="rect" id="Node000006" href="$_vertex_type_8h.html" title="Enum class of vertex types." alt="" coords="294,79,391,105"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="274,29,319,67,315,71,270,34"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="415,79,473,105"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="290,29,402,72,400,77,288,34"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="496,79,562,105"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="304,29,482,75,480,80,303,34"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="153,108,84,147,81,142,151,103"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="173,106,164,138,159,137,168,104"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="187,103,225,140,222,144,184,107"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="308,153,377,178"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="345,105,345,137,340,137,340,105"/>
+</map>

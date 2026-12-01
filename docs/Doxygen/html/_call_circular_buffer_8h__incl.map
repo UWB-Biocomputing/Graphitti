@@ -1,0 +1,33 @@
+<map id="Simulator/Utils/CallCircularBuffer.h" name="Simulator/Utils/CallCircularBuffer.h">
+<area shape="rect" id="Node000001" title="Circular buffer for NG911 calls using separate field vectors." alt="" coords="230,5,407,46"/>
+<area shape="rect" id="Node000002" href="$_b_g_types_8h.html" title="Used to define uniform data type sizes based for all operating systems. Also used to test the speed o..." alt="" coords="5,241,91,267"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,49,185,67,135,92,90,126,71,146,56,169,47,197,47,226,41,226,42,196,51,167,67,143,87,122,132,88,183,62,232,44"/>
+<area shape="rect" id="Node000003" href="$_call_utils_8h.html" title="Helpers for NG911 call field vectors and responder type conversion." alt="" coords="201,94,282,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="301,48,266,84,262,81,298,45"/>
+<area shape="rect" id="Node000004" href="$_input_event_8h.html" title="Structs to hold InputEvent attributes read from input files." alt="" coords="85,168,179,193"/>
+<area shape="poly" id="edge14_Node000001_Node000004" title=" " alt="" coords="268,49,229,69,191,96,166,125,147,156,142,153,161,122,188,92,226,65,266,44"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="507,168,573,193"/>
+<area shape="poly" id="edge17_Node000001_Node000010" title=" " alt="" coords="321,46,327,83,334,102,346,118,399,136,492,163,491,168,398,141,342,122,330,104,322,84,316,47"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="356,94,420,120"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="338,45,369,80,365,84,334,48"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="444,94,508,120"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="359,44,439,84,437,89,357,49"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="533,94,590,120"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="380,44,519,89,517,94,378,49"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="201,115,170,121,136,131,103,147,75,169,59,197,52,226,47,225,54,195,71,166,101,143,134,126,169,116,200,110"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="224,122,165,161,162,157,221,118"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="126,241,186,267"/>
+<area shape="poly" id="edge11_Node000003_Node000005" title=" " alt="" coords="237,121,173,229,169,226,232,119"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="220,241,273,267"/>
+<area shape="poly" id="edge13_Node000003_Node000006" title=" " alt="" coords="244,120,248,226,243,226,239,120"/>
+<area shape="rect" id="Node000007" href="$_vertex_type_8h.html" title="Enum class of vertex types." alt="" coords="386,168,483,193"/>
+<area shape="poly" id="edge8_Node000003_Node000007" title=" " alt="" coords="275,118,388,159,387,164,273,123"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="305,168,362,193"/>
+<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="259,118,308,156,304,160,255,122"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="282,115,492,164,491,170,281,120"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="119,196,75,233,72,229,116,192"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="138,193,150,226,145,228,133,194"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="153,192,216,230,213,235,150,196"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="400,241,469,267"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="437,194,437,226,432,226,432,194"/>
+</map>
