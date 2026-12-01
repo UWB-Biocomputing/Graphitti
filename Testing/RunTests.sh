@@ -92,7 +92,7 @@ fi
 # This function starts the simulations sequentially, to prevent attempts
 # to run multiple simultaneous simulations on the GPU
 function run_simulations() {
-    echo -e "Run simulations in parallel, using: ${GRAPHITTI}"
+    echo -e "Run simulations sequentially, using: ${GRAPHITTI}"
     for i in "${TEST_FILES[@]}"
     do
         echo -e "${BLUE}[ RUN TEST ]${NC} ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml"
