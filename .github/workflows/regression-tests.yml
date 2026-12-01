@@ -1,0 +1,160 @@
+name: Regression Tests
+# Any changes made to documentation won't trigger tests.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - SharedDevelopment
+      - '*Dev'
+      - '*Development'
+      - 'release-*'
+      - 'hotfix-*'
+    paths:
+      - 'Simulator/**'
+      - 'Testing/**'
+      - 'ThirdParty/**'
+      - 'Tools/**'
+      - 'configfiles/**'
+      - 'CMakeLists.txt'
+      - 'config.h.in'
+      - '**.cpp'
+      - '**.h'
+      - '**.cu'
+      - '**.c'
+      - '**.hpp'
+      - '.github/workflows/regression-tests.yml'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'Simulator/**'
+      - 'Testing/**'
+      - 'ThirdParty/**'
+      - 'Tools/**'
+      - 'configfiles/**'
+      - 'CMakeLists.txt'
+      - 'config.h.in'
+      - '**.cpp'
+      - '**.h'
+      - '**.cu'
+      - '**.c'
+      - '**.hpp'
+      - '.github/workflows/regression-tests.yml'
+defaults:
+  run:
+    working-directory: build
+
+jobs:
+  # Decides whether the test job runs. It skips the pull_request run when the PR's
+  # head branch is in this repository and already gets push runs (see the push
+  # branches above); GitHub shows the push run's checks on the PR, since they are
+  # for the same head commit. PRs from other branches and from forks still run.
+  # The matching is done in bash, not in an expression, because expression string
+  # functions ignore case and the push filters don't. Keep the patterns in the
+  # case statement identical to the push branches; like the push filters, '*'
+  # doesn't match '/'.
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          run=true
+          if [[ "$EVENT" == pull_request && "$HEAD_REPO" == "$REPO" && "$HEAD_REF" != */* ]]; then
+            case "$HEAD_REF" in
+              master|SharedDevelopment|*Dev|*Development|release-*|hotfix-*) run=false ;;
+            esac
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT head=$HEAD_REF run=$run"
+
+  regression-tests:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04  # pinned: GCC 15 on ubuntu-26.04 changes neural regression outputs (#957)
+    steps:
+      - uses: actions/checkout@v5
+      # install Boost Graph Library
+      - name: bgl
+        run: sudo apt-get update && sudo apt-get install -yq libboost-graph-dev
+      # configure and build Simulator
+      - name: configure
+        run: cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - id: build-simulator
+        name: build simulator
+        run: make cgraphitti -j
+      - name: build compare_matrices
+        run: |
+          cd ../Testing/RegressionTesting
+          g++ -std=c++17 -O3 -Wall -Wextra compare_matrices.cpp -o compare_matrices
+          cd ../../build
+
+      # simulator runs
+      - id: tt
+        name: run test-tiny
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-tiny.xml
+      - name: verify test-tiny
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-tiny-out.xml ../Testing/RegressionTesting/TestOutput/test-tiny-out.xml
+
+      - id: ts
+        name: run test-small
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-small.xml
+      - name: verify test-small
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-small-out.xml ../Testing/RegressionTesting/TestOutput/test-small-out.xml
+
+      - id: tsc
+        name: run test-small-connected
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-small-connected.xml
+      - name: verify test-small-connected
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-small-connected-out.xml ../Testing/RegressionTesting/TestOutput/test-small-connected-out.xml
+
+      - id: tsl
+        name: run test-small-long
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-small-long.xml
+      - name: verify test-small-long
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-small-long-out.xml ../Testing/RegressionTesting/TestOutput/test-small-long-out.xml
+
+      - id: tscl
+        name: run test-small-connected-long
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-small-connected-long.xml
+      - name: verify test-small-connected-long
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-small-connected-long-out.xml ../Testing/RegressionTesting/TestOutput/test-small-connected-long-out.xml
+
+      - id: ts911
+        name: run test-small-911
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-small-911.xml
+      - name: verify test-small-911
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-small-911-out.xml ../Testing/RegressionTesting/TestOutput/test-small-911-out.xml
+
+      - id: tm
+        name: run test-medium
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-medium.xml
+      - name: verify test-medium
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-medium-out.xml ../Testing/RegressionTesting/TestOutput/test-medium-out.xml
+
+      - id: tmc
+        name: run test-medium-connected
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-medium-connected.xml
+      - name: verify test-medium-connected
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-medium-connected-out.xml ../Testing/RegressionTesting/TestOutput/test-medium-connected-out.xml
+
+      - id: tml
+        name: run test-medium-long
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-medium-long.xml
+      - name: verify test-medium-long
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-medium-long-out.xml ../Testing/RegressionTesting/TestOutput/test-medium-long-out.xml
+
+      - id: tmcl
+        name: run test-medium-connected-long
+        run: ./cgraphitti -c ../Testing/RegressionTesting/configfiles/test-medium-connected-long.xml
+      - name: verify test-medium-connected-long
+        run: ../Testing/RegressionTesting/compare_matrices ../Testing/RegressionTesting/GoodOutput/Cpu/test-medium-connected-long-out.xml ../Testing/RegressionTesting/TestOutput/test-medium-connected-long-out.xml

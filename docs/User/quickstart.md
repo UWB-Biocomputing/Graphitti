@@ -21,11 +21,12 @@ As a quick start and sanity test, let's run a small, prepackaged simulation to m
    cmake -D ENABLE_CUDA=YES ..
    ```
 
-   By default, the target CUDA architecture is set to 37 which is the kepler architecture
-   To target a different architecture use the cmake conditional flag TARGET_ARCH setting it to your desired architecture
+   By default, the target CUDA architecture is `native`, which compiles for the GPU(s) installed in the build machine.
+   To target a different architecture, or to build on a machine without a GPU, use the cmake conditional flag TARGET_ARCH, setting it to the GPU's compute capability without the dot (for example, 7.0 becomes 70):
    ```shell
    cmake -D ENABLE_CUDA=YES -D TARGET_ARCH=70 ..
    ```
+   To find a GPU's compute capability, run `nvidia-smi --query-gpu=name,compute_cap --format=csv`.
 3. Unless you have the necessary **HDF5** libraries installed please only use XML recorders only.
 
    - HDF5 is useful for making the data analysis easier for Matlab, which has native HDF5 support, after a simulation - especially a very long one; but it is fine to use the default XML output.

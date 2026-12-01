@@ -131,7 +131,8 @@ private:
    int maxEdgesPerVertex_;   /// Maximum number of synapses per neuron. **GPU
                              /// Only**
 
-   BGFLOAT deltaT_;   /// Inner Simulation Step Duration, purely investigative.
+   BGFLOAT deltaT_;   /// Simulation step duration, in seconds. Sets the number of
+                      /// steps per epoch (epochDuration_ / deltaT_).
 
    BGFLOAT maxRate_;   /// growth variable (m_targetRate / m_epsilon) TODO: more
                        /// detail here

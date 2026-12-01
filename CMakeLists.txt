@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.24)
 
 ############################################################################################
 #CONDITIONAL FLAG(to run simulation on CPU or GPU)
@@ -28,15 +28,18 @@ endif()
 #CONDITIONAL FLAG to change target architecture for the GPU simulator from the default
 #
 #You can pass this flag when running cmake from the command line like this, setting TARGET_ARCH \
-#       to your desired architecture:                                                            \
+#       to your desired architecture (the GPU's compute capability without the dot):             \
 #
 #cmake -D ENABLE_CUDA=YES -D TARGET_ARCH=70 ..
 #
 #"YES" / GPU choice only available if CUDA library is installed and the GPU is CUDA capable.
-#If no TARGET_ARCH is passed in then it will default to 37 which is the kepler architecture
+#If no TARGET_ARCH is passed in then it defaults to "native", which compiles for the GPU(s)
+#installed in the build machine. When building on a machine without a GPU, pass TARGET_ARCH.
+#To find a GPU's compute capability: nvidia-smi --query-gpu=name,compute_cap --format=csv
+#Any value accepted by CMAKE_CUDA_ARCHITECTURES works, e.g. "70;86" or "all-major".
 ############################################################################################
 if(NOT DEFINED TARGET_ARCH)
-        set(TARGET_ARCH 37)
+        set(TARGET_ARCH native)
 endif()
 
 #CONDITIONAL FLAG to turn on the validation mode
@@ -48,17 +51,15 @@ endif()
 #If using CUDA, also verify the CUDA package and set the required CUDA variables
 if(ENABLE_CUDA)	
         message("\n----Generating Makefile for Graphitti GPU version----")
+#Specify the CUDA architecture(s) that will be targeted. This must be set before project()
+#enables the CUDA language, so that CMake doesn't pick its own default.
+        set(CMAKE_CUDA_ARCHITECTURES ${TARGET_ARCH})
+        message(STATUS "Using CUDA architecture: ${TARGET_ARCH}")
         project(Graphitti LANGUAGES CXX CUDA C)
-#Verify CUDA package is present
-        find_Package(CUDA REQUIRED)
+#Verify the CUDA toolkit is present
+        find_package(CUDAToolkit REQUIRED)
 #Set the USE_GPU preprocessor macro so that GPU code will be compiled.
         add_compile_definitions(USE_GPU)
-#Specify the CUDA architecture / gencode that will be targeted
-        ### Set gencode and architecture variables to the correct values for your specific NVIDIA hardware
-        set(CMAKE_CUDA_ARCHITECTURES ${TARGET_ARCH})
-        set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-gencode=arch=compute_${TARGET_ARCH},code=sm_${TARGET_ARCH})        
-        message(STATUS "Using CUDA architecture: ${TARGET_ARCH}")
-            
 else()
         message("\n----Generating Makefile for Graphitti CPU version----")
         project(Graphitti LANGUAGES CXX C)
@@ -488,8 +489,9 @@ add_executable(tests
         Testing/UnitTesting/LayoutFactoryTests.cpp
         Testing/UnitTesting/RecorderFactoryTests.cpp
         Testing/UnitTesting/InputManagerTests.cpp
+        Testing/UnitTesting/CallUtilsTests.cpp
         Testing/UnitTesting/RNGFactoryTests.cpp
-	Testing/UnitTesting/GraphManagerTests.cpp
+        Testing/UnitTesting/GraphManagerTests.cpp
         Testing/Utils/ParameterManagerTests.cpp
         Testing/Utils/CircularBufferTests.cpp
         Testing/UnitTesting/EventBufferTests.cpp
