@@ -17,6 +17,8 @@ This action is triggered on pushes and pull requests that modify C++ source or h
 
 The three test workflows (code style, unit tests and regression tests) run on pushes to `master`, `SharedDevelopment`, development branches (`*Dev`, `*Development`), `release-*` and `hotfix-*` branches, and on pull requests. To avoid running every test twice, a pull request whose source branch is one of those (in this repository) skips its own run. The push run's results appear on the pull request instead, because they are for the same commit. Pull requests from feature branches (`issue-*`) and from forks run normally.
 
+Each of these workflows has a small `gate` job that makes this decision; the test job runs only if the gate says so. The gate matches the branch name in bash, exactly as the push filters do: case-sensitive, and `*` doesn't match `/`. (GitHub expression functions such as `endsWith` ignore case, so a branch like `issue-990-update-dev` would otherwise skip its pull request run without getting a push run.) If you change the push branch list, change the `case` patterns in the gate job to match.
+
 One consequence: closing and reopening such a pull request does not re-run its tests. Push a commit instead.
 
 ## Unit Tests unit-tests.yml
@@ -29,7 +31,7 @@ This action runs on pushes and pull requests (excluding documentation-only chang
 
 ## Auto-Close Merged Issues close-merged-issues.yml
 
-This action triggers automatically whenever a pull request is merged into `SharedDevelopment` or `master`. It extracts referenced issue numbers from the PR title, branch name, and PR description (e.g. `[issue-123]`, `fixes #123`, `closes #123`, `issue-123`), checks if the issue is currently open on GitHub, and automatically closes it with a comment linking the merged pull request.
+This action triggers automatically whenever a pull request is merged into `SharedDevelopment` or `master`. It uses the `pull_request_target` event so that it gets write access to issues for pull requests from forks too; it doesn't check out or run any code from the pull request. It extracts referenced issue numbers from the PR title, branch name, and PR description (e.g. `[issue-123]`, `fixes #123`, `closes #123`, `issue-123`), checks if the issue is currently open on GitHub, and automatically closes it with a comment linking the merged pull request.
 
 ## Maintenance Scripts
 

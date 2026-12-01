@@ -1,7 +1,10 @@
 name: Auto-Close Merged Issues
 
+# pull_request_target (not pull_request) so that PRs from forks also get a token that
+# can close issues. This is safe because the job never checks out or runs PR code; the
+# PR title, branch and body are only read as data through environment variables.
 on:
-  pull_request:
+  pull_request_target:
     types: [closed]
     branches:
       - SharedDevelopment

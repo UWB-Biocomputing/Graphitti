@@ -89,13 +89,14 @@ else
                         "test-small-911")
 fi
 
-# This function starts the simulations in parallel
+# This function starts the simulations sequentially, to prevent attempts
+# to run multiple simultaneous simulations on the GPU
 function run_simulations() {
     echo -e "Run simulations in parallel, using: ${GRAPHITTI}"
     for i in "${TEST_FILES[@]}"
     do
         echo -e "${BLUE}[ RUN TEST ]${NC} ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml"
-        ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml > /dev/null &
+        ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml
     done
 }
 

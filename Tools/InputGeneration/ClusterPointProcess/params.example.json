@@ -1,6 +1,6 @@
 {
-  "graph_file": "../../../../configfiles/graphs/test-medium-911.graphml",
-  "graph_id": "4",
+  "graph_file": "../../../configfiles/graphs/test-medium-911.graphml",
+  "graph_id": "1911",
   "first": 34,
   "last": 3600,
   "mean_time_interval": 62.88,

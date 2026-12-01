@@ -103,7 +103,13 @@ PRS_JSON=$(gh pr list --state merged --limit "$LIMIT" --json number,title,body,u
 # 3. (fixes|closes|resolves|closed|fixed|resolved) #123
 # 4. #123 in PR title
 
-python3 - "$PRS_JSON" "$DRY_RUN" << 'EOF'
+# The PR JSON goes through a temporary file, not a command-line argument: it can
+# exceed Linux's per-argument size limit (128 KiB) even with the default limit.
+PRS_JSON_FILE=$(mktemp)
+trap 'rm -f "$PRS_JSON_FILE"' EXIT
+printf '%s' "$PRS_JSON" > "$PRS_JSON_FILE"
+
+python3 - "$PRS_JSON_FILE" "$DRY_RUN" << 'EOF'
 import sys
 import json
 import re
@@ -111,10 +117,11 @@ import subprocess
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-prs_json_str = sys.argv[1]
+prs_json_file = sys.argv[1]
 dry_run = (sys.argv[2] == "True" or sys.argv[2] == "true")
 
-prs = json.loads(prs_json_str)
+with open(prs_json_file) as f:
+    prs = json.load(f)
 
 issue_patterns = [
     re.compile(r'\[issue[-_](\d+)\]', re.IGNORECASE),
