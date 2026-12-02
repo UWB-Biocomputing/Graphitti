@@ -2,7 +2,7 @@
 C++ 11
 
 ## Third Party Libraries
-Cmake `$ install cmake` 3.19.6
+CMake 3.24 or later (`$ install cmake`)
 Doxygen  1.9.1
 
 ### Embedded Third Party tools and libraries (Included in repository)

@@ -234,6 +234,10 @@ def generate_cluster_point_process_xml(
     vertex_name = graph.nodes[gid]["name"]
     data = add_vertex_events(data, gid, vertex_name, sec_events)
 
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+
     tree = et.ElementTree(inputs)
     tree.write(
         output_path,

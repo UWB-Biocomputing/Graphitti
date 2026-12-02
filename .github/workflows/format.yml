@@ -18,19 +18,41 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
+  # Decides whether the test job runs. It skips the pull_request run when the PR's
+  # head branch is in this repository and already gets push runs (see the push
+  # branches above); GitHub shows the push run's checks on the PR, since they are
+  # for the same head commit. PRs from other branches and from forks still run.
+  # The matching is done in bash, not in an expression, because expression string
+  # functions ignore case and the push filters don't. Keep the patterns in the
+  # case statement identical to the push branches; like the push filters, '*'
+  # doesn't match '/'.
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          run=true
+          if [[ "$EVENT" == pull_request && "$HEAD_REPO" == "$REPO" && "$HEAD_REF" != */* ]]; then
+            case "$HEAD_REF" in
+              master|SharedDevelopment|*Dev|*Development|release-*|hotfix-*) run=false ;;
+            esac
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT head=$HEAD_REF run=$run"
+
   format:
-    # Skip the pull_request run when the PR's head branch is in this repository and
-    # already gets push runs (see the push branches above). GitHub shows the push
-    # run's checks on the PR, since they are for the same head commit. PRs from
-    # feature branches and forks still run here.
-    if: >-
-      github.event_name != 'pull_request' ||
-      github.event.pull_request.head.repo.full_name != github.repository ||
-      !(github.head_ref == 'master' ||
-        endsWith(github.head_ref, 'Dev') ||
-        endsWith(github.head_ref, 'Development') ||
-        startsWith(github.head_ref, 'release-') ||
-        startsWith(github.head_ref, 'hotfix-'))
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
 
     steps:

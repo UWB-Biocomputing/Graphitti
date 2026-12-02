@@ -13,26 +13,31 @@
 #
 # If you run this script with the -g flag it will attempt to build the GPU
 # implementation of Graphitti. This will only succeed if Nvidia CUDA is installed.
+# By default, it builds for the GPU(s) in this machine; use -a to choose the CUDA
+# architecture (the GPU's compute capability without the dot).
 # e.g.
 #
 #   RunTests.sh -g
+#   RunTests.sh -g -a 86
 #
 ############################################################################################
 
 # Bash script usage message
-usage="$(basename "$0") [-g] -- Script to Build and Test Graphitti
+usage="$(basename "$0") [-g [-a arch]] -- Script to Build and Test Graphitti
 
     Defaults to the CPU implementation unless the [-g] flag is specified
 
 where:
     -g  Builds and tests the GPU implementation (defaults to CPU)
+    -a  CUDA architecture for the GPU build, e.g. 86 (defaults to the GPU(s) in this machine)
     -h  Prints this help message"
 
-# Check for passed options [-g] or [-h]
+# Check for passed options [-g], [-a arch] or [-h]
 BUILD_GPU=false
 PROCESSING_UNIT='Cpu'
 GRAPHITTI=./cgraphitti
-while getopts "gh" option
+TARGET_ARCH=''
+while getopts "gha:" option
 do
     case "$option" in
         h) echo "$usage"
@@ -40,6 +45,7 @@ do
         g) BUILD_GPU=true
            PROCESSING_UNIT='Gpu'
            GRAPHITTI=./ggraphitti ;;
+        a) TARGET_ARCH="$OPTARG" ;;
        \?) printf "illegal option: -%s" "$OPTARG" >&2
            echo "$usage" >&2
            exit 1 ;;
@@ -83,13 +89,14 @@ else
                         "test-small-911")
 fi
 
-# This function starts the simulations in parallel
+# This function starts the simulations sequentially, to prevent attempts
+# to run multiple simultaneous simulations on the GPU
 function run_simulations() {
-    echo -e "Run simulations in parallel, using: ${GRAPHITTI}"
+    echo -e "Run simulations sequentially, using: ${GRAPHITTI}"
     for i in "${TEST_FILES[@]}"
     do
         echo -e "${BLUE}[ RUN TEST ]${NC} ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml"
-        ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml > /dev/null &
+        ${GRAPHITTI} -c ${CONFIG_DIR}/$i.xml
     done
 }
 
@@ -127,7 +134,11 @@ if [ $BUILD_GPU == true ]; then
         echo >&2 "Aborting ...";
         exit 1;
     }
-    cmake .. -D ENABLE_CUDA=YES
+    if [ -n "$TARGET_ARCH" ]; then
+        cmake .. -D ENABLE_CUDA=YES -D TARGET_ARCH="$TARGET_ARCH"
+    else
+        cmake .. -D ENABLE_CUDA=YES
+    fi
 else
     cmake ..
 fi
