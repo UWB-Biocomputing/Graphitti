@@ -166,8 +166,17 @@ edgeType Layout911::edgType(int srcVertex, int destVertex)
 }
 
 
-// Calculates the distance between the given vertex and the (x, y) coordinates of a point
-double Layout911::getDistance(int vertexId, double x, double y)
+// Calculates the distance in miles between the given vertex and the (x, y) coordinates of a point
+double Layout911::getDistance(int vertexId, BGFLOAT x, BGFLOAT y)
 {
-   return sqrt(pow(x - xloc_[vertexId], 2) + (pow(y - yloc_[vertexId], 2)));
+   // x and y are degrees of longitude and latitude. One degree of latitude is
+   // approximately 69 miles regardless of the location. A degree of longitude
+   // is 69.172 miles at the equator and shrinks to zero at the poles:
+   //    1 degree of longitude = cos(latitude) * 69.172
+   // The vertex's latitude is used. Degree lengths are in miles per degree.
+   double lngDegreeLength = cos(yloc_[vertexId] * (pi / 180)) * 69.172;
+   double latDegreeLength = 69.0;
+   double deltaLng = x - xloc_[vertexId];
+   double deltaLat = y - yloc_[vertexId];
+   return sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
 }

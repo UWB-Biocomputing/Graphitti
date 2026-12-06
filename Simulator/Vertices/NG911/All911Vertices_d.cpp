@@ -44,7 +44,7 @@ __device__ void advanceCALRVerticesDevice(int vertexId, uint64_t stepsPerEpoch,
 
 __device__ void advancePSAPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
                                           uint64_t stepsPerEpoch, uint64_t simulationStep,
-                                          BGFLOAT *xLocation, BGFLOAT *yLocation,
+                                          BGFLOAT pi, BGFLOAT *xLocation, BGFLOAT *yLocation,
                                           All911VerticesDeviceProperties *allVerticesDevice,
                                           All911EdgesDeviceProperties *allEdgesDevice,
                                           EdgeIndexMapDevice *edgeIndexMapDevice);
@@ -56,6 +56,11 @@ __device__ void advanceRESPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
                                           All911VerticesDeviceProperties *allVerticesDevice,
                                           All911EdgesDeviceProperties *allEdgesDevice,
                                           EdgeIndexMapDevice *edgeIndexMapDevice);
+
+/// Distance in miles between a vertex at (vertexX, vertexY) and a point at (x, y), all in
+/// degrees of longitude (x) and latitude (y). Device version of Layout911::getDistance().
+__device__ BGFLOAT getDistanceDevice(BGFLOAT vertexX, BGFLOAT vertexY, BGFLOAT x, BGFLOAT y,
+                                     BGFLOAT pi);
 
 void All911Vertices::allocVerticesDeviceStruct()
 {
@@ -1983,8 +1988,8 @@ __global__ void advance911VerticesDevice(
                                    edgeIndexMapDevice);
          break;
       case 4:   //PSAP
-         advancePSAPVerticesDevice(idx, maxEventsPerEpoch, stepsPerEpoch, simulationStep, xLocation,
-                                   yLocation, allVerticesDevice, allEdgesDevice,
+         advancePSAPVerticesDevice(idx, maxEventsPerEpoch, stepsPerEpoch, simulationStep, pi,
+                                   xLocation, yLocation, allVerticesDevice, allEdgesDevice,
                                    edgeIndexMapDevice);
          break;
       case 5:   //EMS
@@ -2063,7 +2068,7 @@ __device__ void advanceCALRVerticesDevice(int vertexId, uint64_t stepsPerEpoch,
 ///
 __device__ void advancePSAPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
                                           uint64_t stepsPerEpoch, uint64_t simulationStep,
-                                          BGFLOAT *xLocation, BGFLOAT *yLocation,
+                                          BGFLOAT pi, BGFLOAT *xLocation, BGFLOAT *yLocation,
                                           All911VerticesDeviceProperties *allVerticesDevice,
                                           All911EdgesDeviceProperties *allEdgesDevice,
                                           EdgeIndexMapDevice *edgeIndexMapDevice)
@@ -2157,7 +2162,7 @@ __device__ void advancePSAPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
          allVerticesDevice->endTimeHistoryNumElementsInEpoch_[vertexIdx]++;
 
          // loop over the outgoing edges looking for the responder with the shortest
-         // Euclidean distance to the call's location.
+         // distance in miles to the call's location (the distance driving time uses).
          BGSIZE resp, respEdge;
          BGFLOAT minDistance = FLT_MAX;
          for (BGSIZE eIdxMap = edgeIndexMapDevice->outgoingEdgeBegin_[vertexIdx];
@@ -2174,16 +2179,14 @@ __device__ void advancePSAPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
                    ->vertexType_[allEdgesDevice->destVertexIndex_
                                     [edgeIndexMapDevice->outgoingEdgeIndexMap_[eIdxMap]]]
                 == allVerticesDevice->servingCallBufferResponderType_[vertexIdx][server]) {
-               // Calculates the distance between the given vertex and the (x, y) coordinates of a call
-               BGFLOAT distance = sqrtf(
-                  powf(allVerticesDevice->servingCallBufferX_[vertexIdx][server]
-                          - xLocation[allEdgesDevice->destVertexIndex_
-                                         [edgeIndexMapDevice->outgoingEdgeIndexMap_[eIdxMap]]],
-                       2)
-                  + (powf(allVerticesDevice->servingCallBufferY_[vertexIdx][server]
-                             - yLocation[allEdgesDevice->destVertexIndex_
-                                            [edgeIndexMapDevice->outgoingEdgeIndexMap_[eIdxMap]]],
-                          2)));
+               // Distance in miles between the responder and the call's location
+               BGSIZE dstVertex
+                  = allEdgesDevice
+                       ->destVertexIndex_[edgeIndexMapDevice->outgoingEdgeIndexMap_[eIdxMap]];
+               BGFLOAT distance = getDistanceDevice(
+                  xLocation[dstVertex], yLocation[dstVertex],
+                  allVerticesDevice->servingCallBufferX_[vertexIdx][server],
+                  allVerticesDevice->servingCallBufferY_[vertexIdx][server], pi);
 
                if (distance < minDistance) {
                   minDistance = distance;
@@ -2535,18 +2538,6 @@ __device__ void advanceRESPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
 
       allVerticesDevice->answerTime_[vertexIdx][availUnit] = simulationStep;
 
-      // We need to calculate the distance in miles but the x and y coordinates
-      // represent, respectively, degrees of longitude and latitude. One degree
-      // of latitude is aproximately 69 miles regardles of the location.
-      // However, a degree of longitude varies, being 69.172 miles at the
-      // equator and gradually shrinking to zero at the poles. One degree of
-      // longitude can be converted to miles using the following formula:
-      //    1 degree of longitude = cos(latitude) * 69.172
-      // Degree lengths are in miles per degree.
-      BGFLOAT lngDegreeLength = cos(yLocation[vertexIdx] * (pi / 180)) * 69.172f;
-      BGFLOAT latDegreeLength = 69.0;
-      BGFLOAT deltaLng = incidentX - xLocation[vertexIdx];
-      BGFLOAT deltaLat = incidentY - yLocation[vertexIdx];
       // The CPU computes in double. The GPU code uses BGFLOAT, which is
       // presumably float in a normal build. Both then cut driveTime down to an
       // integer. When a drive time lands close to a whole second, the float and
@@ -2557,9 +2548,10 @@ __device__ void advanceRESPVerticesDevice(int vertexIdx, int maxEventsPerEpoch,
       // outputs (see issue #982). Even in double, the device's cos, sqrt and pow
       // can differ from the host's in the last bit, so a drive time almost
       // exactly on a whole number could still truncate differently.
-      // Distance to the incident, in miles
+      // Distance to the incident, in miles (the same distance the PSAP used to
+      // choose this responder)
       BGFLOAT dist2incident
-         = sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
+         = getDistanceDevice(xLocation[vertexIdx], yLocation[vertexIdx], incidentX, incidentY, pi);
 
       // Calculate the driving time to the incident in seconds
       BGFLOAT driveTime = (dist2incident / drivingSpeed) * 3600;
@@ -2824,4 +2816,20 @@ void All911Vertices::setAdvanceVerticesDeviceParams(AllEdges &edges)
 int All911Vertices::getNumberOfVerticesNeedingDeviceNoise() const
 {
    return numberOfVerticesNeedingDeviceNoise_;
+}
+
+
+/// Distance in miles between a vertex at (vertexX, vertexY) and a point at (x, y), all in
+/// degrees of longitude (x) and latitude (y). One degree of latitude is approximately 69 miles
+/// regardless of the location. A degree of longitude is 69.172 miles at the equator and shrinks
+/// to zero at the poles: 1 degree of longitude = cos(latitude) * 69.172, using the vertex's
+/// latitude. Device version of Layout911::getDistance(), computed in BGFLOAT.
+__device__ BGFLOAT getDistanceDevice(BGFLOAT vertexX, BGFLOAT vertexY, BGFLOAT x, BGFLOAT y,
+                                     BGFLOAT pi)
+{
+   BGFLOAT lngDegreeLength = cos(vertexY * (pi / 180)) * 69.172f;
+   BGFLOAT latDegreeLength = 69.0;
+   BGFLOAT deltaLng = x - vertexX;
+   BGFLOAT deltaLat = y - vertexY;
+   return sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
 }

@@ -487,6 +487,7 @@ add_executable(tests
         Testing/UnitTesting/ConnectionsFactoryTests.cpp
         Testing/UnitTesting/EdgesFactoryTests.cpp
         Testing/UnitTesting/LayoutFactoryTests.cpp
+        Testing/UnitTesting/Layout911Tests.cpp
         Testing/UnitTesting/RecorderFactoryTests.cpp
         Testing/UnitTesting/InputManagerTests.cpp
         Testing/UnitTesting/CallUtilsTests.cpp
