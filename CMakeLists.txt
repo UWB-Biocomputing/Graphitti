@@ -497,7 +497,11 @@ add_executable(tests
         Testing/UnitTesting/EventBufferTests.cpp
         Testing/UnitTesting/XmlRecorderTests.cpp
         Testing/UnitTesting/Hdf5RecorderTests.cpp
-        Testing/UnitTesting/DeviceVectorTests.cpp)
+        Testing/UnitTesting/DeviceVectorTests.cpp
+        Testing/UnitTesting/STDPTestHelpers.h
+        Testing/UnitTesting/AllSpikingSynapsesTests.cpp
+        Testing/UnitTesting/AllSTDPSynapsesTests.cpp
+        Testing/UnitTesting/STDPConfigTests.cpp)
 
 # Links the Googletest framework with the testing executable
 target_link_libraries(tests gtest gtest_main)

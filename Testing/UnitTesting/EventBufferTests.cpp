@@ -94,3 +94,63 @@ TEST(EventBufferTest, BufferWrapAroundDouble)
    EXPECT_EQ(std::get<double>(bufferDouble.getElement(3)), 40.0);
    EXPECT_EQ(std::get<double>(bufferDouble.getElement(4)), 50.0);
 }
+// ----------------------------------------------------------------------------
+// getPastEvent(): the spike-history lookup used by STDP (issues #717, #993).
+// Unlike the tests above, each test uses its own buffer, so they don't depend
+// on test order.
+// ----------------------------------------------------------------------------
+
+// The most recent events, within one epoch and without wraparound.
+TEST(EventBufferPastEvent, ReturnsRecentEventsWithinEpoch)
+{
+   EventBuffer<uint64_t> b(5);
+   b.insertEvent(10);
+   b.insertEvent(20);
+   b.insertEvent(30);
+   EXPECT_EQ(30u, b.getPastEvent(-1));
+   EXPECT_EQ(20u, b.getPastEvent(-2));
+   EXPECT_EQ(10u, b.getPastEvent(-3));
+}
+
+// Asking for an event older than the oldest one returns the "no event" value.
+TEST(EventBufferPastEvent, OlderThanOldestEventReturnsMax)
+{
+   EventBuffer<uint64_t> b(5);
+   b.insertEvent(10);
+   b.insertEvent(20);
+   EXPECT_EQ(std::numeric_limits<uint64_t>::max(), b.getPastEvent(-3));
+}
+
+// #993: once the epoch's events wrap past the end of the storage vector,
+// getPastEvent() should still find them. Fails today: every lookup returns
+// the "no event" value. Enable when #993 is fixed.
+TEST(EventBufferPastEvent, DISABLED_ReturnsEventsAfterWraparound)
+{
+   EventBuffer<uint64_t> b(5);
+   b.insertEvent(10);
+   b.insertEvent(20);
+   b.insertEvent(30);
+   b.insertEvent(40);
+   b.startNewEpoch();   // bufferFront_ = bufferEnd_ = 4
+   b.insertEvent(50);   // stored at index 4; bufferEnd_ wraps to 0
+   b.insertEvent(60);   // stored at index 0; bufferEnd_ = 1
+   EXPECT_EQ(60u, b.getPastEvent(-1));
+   EXPECT_EQ(50u, b.getPastEvent(-2));
+}
+
+TEST(EventBufferPastEvent, EventsFromPreviousEpochAreHidden)
+{
+   // Characterization: after startNewEpoch(), getPastEvent() no longer finds
+   // the previous epoch's events (startNewEpoch() sets bufferFront_ =
+   // bufferEnd_), so CPU STDP never pairs spikes across an epoch boundary. For
+   // example: insert 100, startNewEpoch(), then getPastEvent(-1) is the "no
+   // event" value. Decision 3 in #717 may change this; see the next test.
+   GTEST_SKIP() << "TODO(#717)";
+}
+
+TEST(EventBufferPastEvent, EventsFromPreviousEpochAreVisible)
+{
+   // Intended behavior if decision 3 says cross-epoch pairs count: insert 100,
+   // startNewEpoch(), then getPastEvent(-1) == 100.
+   GTEST_SKIP() << "TODO(#717): depends on decision 3 (cross-epoch pairs)";
+}

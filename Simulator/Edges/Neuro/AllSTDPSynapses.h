@@ -41,6 +41,18 @@
  *  use \f$tauspost_\f$ and \f$tauspre_\f$ for the rule given in Froemke and Dan
  *  (2002). Spike-timing-dependent synaptic modification induced by natural spike
  *  trains. Nature 416 (3/2002).
+ * 
+ *  December 2026
+ *  Revisiting this model, adding unit tests, deciding on desired behavior(s). Right now, what's
+ *  below are notes by @stiber:
+ *  - Spikes pairs that straddle epoch boundaries should definitely count. Epoch boundaries have
+ *    only limited significance to the simulation logic. In simulation, the epoch is the time step
+ *    of the Connection class state change. For example, in `ConnGrowth`, this is the neurite
+ *    outgrowth time step and edge (synapses) weights are updated, edges created/destroyed. For
+ *    STDP, `ConnStatic` doesn't update edges, so epochs have no impact on the simulation proper.
+ *    The additional function of epochs is that they are the "rhythm" of data recording. At the
+ *    end of each epoch, the `Recorder` dumps all the registered recordable variables and reset their
+ *    recorder-facing interface to appear empty for the new epoch.
  *
  *  05/01/2020
  *  Changed the default weight update rule and all formula constants using the

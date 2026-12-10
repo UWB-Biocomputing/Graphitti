@@ -83,3 +83,14 @@ TEST_F(SynapseIndexMapTestObject, IncomingSynapseCountInitializedSuccessfully)
 {
    //EXPECT_EQ(sizeof(edgeIndexMap->incomingEdgeCount_) / sizeof(edgeIndexMap->incomingEdgeCount_[0]), VERTEX_COUNT);
 }
+
+TEST(EdgeIndexMap, CreateEdgeIndexMapAllowsFullVertex)
+{
+   // Audit problem 11 (#717): AllEdges::addEdge() allows a vertex exactly
+   // maxEdgesPerVertex incoming edges, but AllEdges::createEdgeIndexMap()
+   // asserts edgeCounts_[i] < maxEdgesPerVertex (AllEdges.cpp:184). Fill one
+   // vertex to capacity and build the map. Fails today, by assert, which aborts
+   // the whole test program: write it as an EXPECT_DEATH test, or give it the
+   // DISABLED_ prefix, until the assert is fixed.
+   GTEST_SKIP() << "TODO(#717)";
+}
