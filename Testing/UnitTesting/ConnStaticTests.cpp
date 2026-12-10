@@ -41,9 +41,9 @@ namespace {
       edges->addEdge(edgeType::EE, 0, 2, 0.001);
       edges->addEdge(edgeType::II, 2, 0, 0.001);
 
-      const std::vector<int> expectedSources {2, 0};
-      const std::vector<int> expectedDestinations {0, 2};
-      const std::vector<BGFLOAT> expectedWeights {-10.0e-9, 10.0e-9};
+      const std::vector<int> expectedSources{2, 0};
+      const std::vector<int> expectedDestinations{0, 2};
+      const std::vector<BGFLOAT> expectedWeights{-10.0e-9, 10.0e-9};
 
       TestConnStatic connections;
       connections.setEdges(std::move(edges));
