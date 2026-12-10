@@ -45,14 +45,23 @@
  *  December 2026
  *  Revisiting this model, adding unit tests, deciding on desired behavior(s). Right now, what's
  *  below are notes by @stiber:
+ *  - I am doing some additional reading to look into options for STDP and inhibitory synapses,
+ *    per-pair amplitude, and how pairs combine. It is possible that I will decide that we should
+ *    multiple options for some or all of these, which would mean adding settings to the config
+ *    files to choose the options, plus deciding how to implement those options (if/then tests,
+ *    perhaps with a `static const` local variable to cache the config decision to ease its
+ *    optimization, or OO "strategy" design pattern with classes or with `std::function`).
  *  - Spikes pairs that straddle epoch boundaries should definitely count. Epoch boundaries have
  *    only limited significance to the simulation logic. In simulation, the epoch is the time step
  *    of the Connection class state change. For example, in `ConnGrowth`, this is the neurite
  *    outgrowth time step and edge (synapses) weights are updated, edges created/destroyed. For
  *    STDP, `ConnStatic` doesn't update edges, so epochs have no impact on the simulation proper.
  *    The additional function of epochs is that they are the "rhythm" of data recording. At the
- *    end of each epoch, the `Recorder` dumps all the registered recordable variables and reset their
+ *    end of each epoch, the `Recorder` dumps all the registered recordable variables and resets their
  *    recorder-facing interface to appear empty for the new epoch.
+ *  - Scaling ratio floor: will also depend on readings.
+ *  - `STDPgap`: I think this is correct, and am almost 100% sure it can't come from CSIM; need to
+ *    check during readings.
  *
  *  05/01/2020
  *  Changed the default weight update rule and all formula constants using the
