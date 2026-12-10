@@ -103,6 +103,8 @@ void ConnStatic::registerHistoryVariables()
 
 bool ConnStatic::updateConnections()
 {
+   // Read host-side edge arrays; this method does not synchronize GPU edge data.
+
    AllEdges &edges = getEdges();
    const vector<unsigned char> &inUse = edges.getInUse();
    const vector<BGFLOAT> &weights = edges.getWeights();
@@ -110,7 +112,7 @@ bool ConnStatic::updateConnections()
    const vector<int> &destVertices = edges.getDestVertexIndices();
 
    // Copy one value per active edge into parallel recorder vectors.
-   // weight/source/destination entries at the same index describe the same edge.
+   // Weight, source, and destination entries at the same index describe the same active edge.
    for (BGSIZE iEdg = 0; iEdg < inUse.size(); iEdg++) {
       if (inUse[iEdg]) {
          WCurrentEpoch_.push_back(weights[iEdg]);
