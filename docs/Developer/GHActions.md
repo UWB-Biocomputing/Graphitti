@@ -29,6 +29,8 @@ This action runs on pushes and pull requests (excluding documentation-only chang
 
 This action runs on pushes and pull requests (excluding documentation-only changes). It compiles the simulator binary (`make cgraphitti`) and the matrix verification utility (`compare_matrices`), executing all 10 simulation test configurations against reference output matrices.
 
+Both test workflows run on the CPU only, because GitHub's runners have no GPU. To run the tests locally, on the CPU or the GPU, see [Unit and Regression Testing](UnitTests.md).
+
 ## Auto-Close Merged Issues close-merged-issues.yml
 
 This action triggers automatically whenever a pull request is merged into `SharedDevelopment` or `master`. It uses the `pull_request_target` event so that it gets write access to issues for pull requests from forks too; it doesn't check out or run any code from the pull request. It extracts referenced issue numbers from the PR title, branch name, and PR description (e.g. `[issue-123]`, `fixes #123`, `closes #123`, `issue-123`), checks if the issue is currently open on GitHub, and automatically closes it with a comment linking the merged pull request.
