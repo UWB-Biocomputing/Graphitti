@@ -67,9 +67,27 @@ The serialization tests are separate executables, because each one runs a whole 
 
 - **One test file per class**, named `<ClassName>Tests.cpp`, in `Testing/UnitTesting` (`Testing/Utils` for utility classes). Shared fixtures and helpers can go in a header next to the tests that use them.
 - **Add each new file** to the `tests` executable's source list near the end of `CMakeLists.txt`. GoogleTest finds only the tests compiled into the executable.
-- **Mind the singletons.** `Simulator`, `ParameterManager`, `OperationManager` and `GraphManager` are singletons shared by every test in `tests`. Restore any global state a test changes. If a test must run a whole simulation, give it its own executable, modeled on the `serialFullTest` entries in `CMakeLists.txt`.
+- **Mind the singletons.** `Simulator`, `ParameterManager`, `OperationManager` and `GraphManager` are singletons shared by every test in `tests`. Restore any global state a test changes. If a test must run a whole simulation, give it its own executable (see below).
 - **Guard CPU-only code** with `#if !defined(USE_GPU)`, so that `tests` still compiles in a GPU build.
 - **Paths are relative to `build`**, where the tests run, for example `../configfiles/test-tiny.xml`.
+
+### Tests that need their own executable
+
+A test that runs a whole simulation, or otherwise leaves the singletons in a state other tests can't recover from, needs its own executable, as the serialization tests have:
+
+1. Add the executable near the end of `CMakeLists.txt`, after the `tests` target. `Testing/RunTests.cpp` provides `main()`, so link `gtest` (not `gtest_main`) and `combinedLib`:
+
+   ```cmake
+   add_executable(myNewTest
+           Testing/RunTests.cpp
+           Testing/UnitTesting/MyNewTest.cpp)
+   target_link_libraries(myNewTest gtest combinedLib)
+   ```
+
+2. Add the executable's name to `.gitignore`, next to `tests` and `serialFullTest`, so the built binary doesn't show up as an untracked file.
+3. Build it with `make myNewTest` and run `./myNewTest` from `build`.
+
+CI doesn't run extra executables on its own. To have CI run it, add it to `unit-tests.yml`.
 
 ## Updating the known-good regression output
 
