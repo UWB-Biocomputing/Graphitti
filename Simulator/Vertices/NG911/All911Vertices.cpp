@@ -596,21 +596,10 @@ void All911Vertices::advanceRESP(BGSIZE vertexIdx, All911Edges &edges911,
       servingCall_[vertexIdx].setAt(availUnit, vertexQueue.callAt(queueEnd));
       answerTime_[vertexIdx][availUnit] = g_simulationStep;
 
-      // We need to calculate the distance in miles but the x and y coordinates
-      // represent, respectively, degrees of longitude and latitude.
-      // One degree of latitude is aproximately 69 miles regardles of the location. However,
-      // a degree of longitude varies, being 69.172 miles at the equator and gradually shrinking
-      // to zero at the poles.
-      // One degree of longitude can be converted to miles using the following formula:
-      //    1 degree of longitude = cos(latitude) * 69.172
-      // Degree lengths are in miles per degree.
-      double lngDegreeLength = cos(layout911.yloc_[vertexIdx] * (pi / 180)) * 69.172;
-      double latDegreeLength = 69.0;
-      double deltaLng = vertexQueue.x()[queueEnd] - layout911.xloc_[vertexIdx];
-      double deltaLat = vertexQueue.y()[queueEnd] - layout911.yloc_[vertexIdx];
-      // Distance to the incident, in miles
+      // Distance to the incident, in miles. getEdgeToClosestResponder() uses the
+      // same distance to choose the responder.
       double dist2incident
-         = sqrt(pow(deltaLng * lngDegreeLength, 2) + pow(deltaLat * latDegreeLength, 2));
+         = layout911.getDistance(vertexIdx, vertexQueue.x()[queueEnd], vertexQueue.y()[queueEnd]);
 
       // Calculate the driving time to the incident in seconds (miles / mph * 3600)
       double driveTime = (dist2incident / avgDrivingSpeed_) * 3600;
@@ -665,7 +654,7 @@ BGSIZE All911Vertices::getEdgeToClosestResponder(int responderType, BGFLOAT x, B
    assert(requiredType != vertexType::VTYPE_UNDEF);
 
    // loop over the outgoing edges looking for the responder with the shortest
-   // Euclidean distance to the call's location.
+   // distance in miles to the call's location (the distance driving time uses).
    BGSIZE startOutEdg = edgeIndexMap.outgoingEdgeBegin_[vertexIdx];
    BGSIZE outEdgCount = edgeIndexMap.outgoingEdgeCount_[vertexIdx];
    Layout911 &layout911

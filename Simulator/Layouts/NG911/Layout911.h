@@ -77,14 +77,13 @@ public:
    virtual edgeType edgType(int srcVertex, int destVertex) override;
 
    /// Calculates the distance between the given vertex and the (x, y) coordinates of a point.
-   /// This is the Euclidean distance in degrees, with no correction for a degree of
-   /// longitude being shorter than a degree of latitude, so it is not proportional to
-   /// distance in miles (see issue #975).
+   /// Degrees are converted to miles, with a degree of longitude shortened by the cosine of
+   /// the vertex's latitude. Responder selection and driving time both use this distance.
    /// @param vertexId  The index of the vertex to calculate the distance from
    /// @param x         The x location (longitude, degrees) of a point
    /// @param y         The y location (latitude, degrees) of a point
-   /// @return The distance between the vertex and the point, in degrees
-   double getDistance(int vertexId, double x, double y);
+   /// @return The distance between the vertex and the point, in miles
+   double getDistance(int vertexId, BGFLOAT x, BGFLOAT y);
 
    /// Caller vertex count (set during \ref generateVertexTypeMap).
    BGSIZE numCallerVertices_ = 0;
