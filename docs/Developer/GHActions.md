@@ -29,7 +29,7 @@ This action runs on pushes and pull requests (excluding documentation-only chang
 
 This action runs on pushes and pull requests (excluding documentation-only changes). It compiles the simulator binary (`make cgraphitti`) and the matrix verification utility (`compare_matrices`), executing all 10 simulation test configurations against reference output matrices.
 
-Both test workflows run on the CPU only, because GitHub's runners have no GPU. To run the tests locally, on the CPU or the GPU, see [Unit and Regression Testing](UnitTests.md).
+Both test workflows run on the CPU only, because GitHub's runners have no GPU. To run the tests locally, on the CPU or the GPU, see [Unit and Regression Testing](UnitAndRegressionTests.md).
 
 ## Auto-Close Merged Issues close-merged-issues.yml
 

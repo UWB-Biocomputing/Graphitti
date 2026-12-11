@@ -2,7 +2,7 @@
 
 Information on test config files for regression testing, and testing that has been done internally regarding potential improvements to Graphitti.
 
-For how to run and write unit and regression tests, see [Unit and Regression Testing](../Developer/UnitTests.md).
+For how to run and write unit and regression tests, see [Unit and Regression Testing](../Developer/UnitAndRegressionTests.md).
 
 ## 3.1 Array Performance Testing
 
