@@ -42,14 +42,10 @@ For each test make sure that you have an `EXPECT` so that we know whether or not
 
 In Graphitti we use this framework to write unit tests for each object class. Follow these steps when making a new object class in the project.
 
- 1. Create a new .cpp file in a directory inside the testing folder named identically as the directory where the class is located. For example if you we’re writing tests for a class  located in Core, you would save the .cpp file in Testing/UnitTesting. 
- 2. Name the .cpp file `Tests.cpp` 
- 3. Write “`#include “gtest/gtest.h`” and any other .h files in the dependencies of the .cpp test class. 
- 4. Write tests that assure the class is working properly. Follow the existing format while writing tests.
+ 1. Create the test file, named `<ClassName>Tests.cpp`, in `Testing/UnitTesting` (`Testing/Utils` for utility classes).
+ 2. Write “`#include “gtest/gtest.h`” and any other .h files in the dependencies of the .cpp test class. 
+ 3. Write tests that assure the class is working properly. Follow the existing format while writing tests.
  * Name the tests after the function it’s testing and what values are being provided. 
- 5. In main in `RunAllTests.cpp`, make sure that `RUN_ALL_TESTS()` is being called.
- 6. Update `CMakeLists.txt` file in top-level project folder
-* Add all new class paths to the `CMakeLists.txt` in the `add_executable(Tests...)` parameters. The testing files only needed to be included in the ‘Tests’ executable. 
-* Add all new directories to the `CMakeLists.txt` in the `include_directories(...)` parameters. This will add  Build and run the Tests executable to run all tests.
+ 4. Add the file to `CMakeLists.txt`, then build and run it. Where to add it, how to run the tests, and when a test needs its own executable are described in [Writing unit tests](UnitAndRegressionTests.md#writing-unit-tests).
 
 [http://google.github.io/googletest/primer.html](http://google.github.io/googletest/primer.html)

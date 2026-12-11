@@ -30,7 +30,7 @@
 
    2.5 [Graphitti System Documentation](Developer/index.md)
   
-   2.6 [Unit Tests](Developer/UnitTests.md)
+   2.6 [Unit and Regression Testing](Developer/UnitAndRegressionTests.md)
 
    2.7 [Serialization](Developer/Serialization.md)
 
